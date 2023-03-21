@@ -1,6 +1,7 @@
 #include "Vector.h"
 
 Vector2::Vector2(sf::Vector2f vec) : sf::Vector2f(vec) {}
+Vector2::Vector2() : sf::Vector2f(0, 0) {}
 
 Vector2 Vector2::normalised() {
 	float mag = magnitude(); Vector2 normalised = Vector2(x, y);

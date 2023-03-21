@@ -1,16 +1,19 @@
 #include "PhysicsObject.h"
 
-PhysicsObject::PhysicsObject() {
+PhysicsObject::PhysicsObject(double mass) {
 	// Set defaults
 	physicsPaused = false;
-	mass = 1;
+	this->mass = mass;
 }
 
-void PhysicsObject::physicsStep(float delta) {
-	velocity += acceleration * delta; // This might be wrong -> are we double-applying delta?
-	Vector2 position = getPosition();
-	position += velocity * delta;
-	setPosition(position);
+PhysicsObject::PhysicsObject() : PhysicsObject(1) {}
+
+void PhysicsObject::physicsUpdate(float delta) {
+	velocity += (acceleration + thisFrameForces) * delta;
+	acceleration += thisFrameForces * delta; // Acceleration is retained between steps, so we can't apply constant forces in full every step
+	setPosition( getPosition() + (velocity * delta) );
+
+	thisFrameForces = Vector2();
 }
 
 
@@ -18,9 +21,8 @@ void PhysicsObject::applyImpulse(Vector2 impulse) {
 	acceleration += impulse;
 }
 
-// UNFINISHED
 void PhysicsObject::applyForce(Vector2 force) {
-
+	thisFrameForces += force;
 }
 
 

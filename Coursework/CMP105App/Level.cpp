@@ -19,7 +19,6 @@ Level::~Level()
 // handle user input
 void Level::handleInput(float dt)
 {
-	
 }
 
 // Update game objects

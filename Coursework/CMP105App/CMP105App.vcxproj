@@ -157,37 +157,24 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Framework\Animation.cpp" />
-    <ClCompile Include="Framework\AudioManager.cpp" />
-    <ClCompile Include="Framework\BaseLevel.cpp" />
-    <ClCompile Include="Framework\Collision.cpp" />
     <ClCompile Include="Framework\GameState.cpp" />
-    <ClCompile Include="Framework\Input.cpp" />
-    <ClCompile Include="Framework\MusicObject.cpp" />
-    <ClCompile Include="Framework\GameObject.cpp" />
-    <ClCompile Include="Framework\SoundObject.cpp" />
-    <ClCompile Include="Framework\TileMap.cpp" />
-    <ClCompile Include="Framework\VectorHelper.cpp" />
-    <ClCompile Include="Level.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="Identifier.cpp" />
+    <ClCompile Include="Input.cpp" />
     <ClCompile Include="Main.cpp" />
+    <ClCompile Include="ObjectTicker.cpp" />
+    <ClCompile Include="PhysicsObject.cpp" />
+    <ClCompile Include="Vector.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="DO_NOT_EDIT.txt" />
-    <Text Include="README.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Framework\Animation.h" />
-    <ClInclude Include="Framework\AudioManager.h" />
-    <ClInclude Include="Framework\BaseLevel.h" />
-    <ClInclude Include="Framework\Collision.h" />
     <ClInclude Include="Framework\GameState.h" />
-    <ClInclude Include="Framework\Input.h" />
-    <ClInclude Include="Framework\MusicObject.h" />
-    <ClInclude Include="Framework\GameObject.h" />
-    <ClInclude Include="Framework\SoundObject.h" />
-    <ClInclude Include="Framework\TileMap.h" />
-    <ClInclude Include="Framework\VectorHelper.h" />
-    <ClInclude Include="Level.h" />
+    <ClInclude Include="GameObject.h" />
+    <ClInclude Include="Global.h" />
+    <ClInclude Include="Input.h" />
+    <ClInclude Include="ObjectTicker.h" />
+    <ClInclude Include="PhysicsObject.h" />
+    <ClInclude Include="Identifier.h" />
+    <ClInclude Include="Vector.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

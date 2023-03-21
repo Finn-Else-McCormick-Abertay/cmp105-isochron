@@ -16,92 +16,69 @@
     <Filter Include="Framework">
       <UniqueIdentifier>{f2badd73-2c61-4d1a-996c-51af9b66bfe4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\GameObjects">
+      <UniqueIdentifier>{ba694e57-0b9a-4c6d-be80-9df70444b4b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Maths">
+      <UniqueIdentifier>{27af0beb-6485-4ba1-804c-58ed70a7bf8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\GameObjects">
+      <UniqueIdentifier>{d4e0c6b0-d543-4f2b-8d63-93ddcc4ff418}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Maths">
+      <UniqueIdentifier>{55e75727-8734-477b-b2c2-e6af44e1819a}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Framework\Animation.cpp">
-      <Filter>Framework</Filter>
-    </ClCompile>
-    <ClCompile Include="Framework\Collision.cpp">
-      <Filter>Framework</Filter>
-    </ClCompile>
     <ClCompile Include="Framework\GameState.cpp">
       <Filter>Framework</Filter>
     </ClCompile>
-    <ClCompile Include="Framework\Input.cpp">
-      <Filter>Framework</Filter>
+    <ClCompile Include="Vector.cpp">
+      <Filter>Source Files\Maths</Filter>
     </ClCompile>
-    <ClCompile Include="Framework\TileMap.cpp">
-      <Filter>Framework</Filter>
+    <ClCompile Include="PhysicsObject.cpp">
+      <Filter>Source Files\GameObjects</Filter>
     </ClCompile>
-    <ClCompile Include="Level.cpp">
+    <ClCompile Include="ObjectTicker.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Framework\AudioManager.cpp">
-      <Filter>Framework</Filter>
+    <ClCompile Include="Identifier.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Framework\MusicObject.cpp">
-      <Filter>Framework</Filter>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>Source Files\GameObjects</Filter>
     </ClCompile>
-    <ClCompile Include="Framework\SoundObject.cpp">
-      <Filter>Framework</Filter>
-    </ClCompile>
-    <ClCompile Include="Framework\GameObject.cpp">
-      <Filter>Framework</Filter>
-    </ClCompile>
-    <ClCompile Include="Framework\BaseLevel.cpp">
-      <Filter>Framework</Filter>
-    </ClCompile>
-    <ClCompile Include="Framework\VectorHelper.cpp">
-      <Filter>Framework</Filter>
+    <ClCompile Include="Input.cpp">
+      <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="README.txt">
-      <Filter>Framework</Filter>
-    </Text>
-    <Text Include="DO_NOT_EDIT.txt">
-      <Filter>Framework</Filter>
-    </Text>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="Framework\Animation.h">
-      <Filter>Framework</Filter>
-    </ClInclude>
-    <ClInclude Include="Framework\Collision.h">
-      <Filter>Framework</Filter>
-    </ClInclude>
     <ClInclude Include="Framework\GameState.h">
       <Filter>Framework</Filter>
     </ClInclude>
-    <ClInclude Include="Framework\Input.h">
-      <Filter>Framework</Filter>
+    <ClInclude Include="GameObject.h">
+      <Filter>Header Files\GameObjects</Filter>
     </ClInclude>
-    <ClInclude Include="Framework\TileMap.h">
-      <Filter>Framework</Filter>
+    <ClInclude Include="PhysicsObject.h">
+      <Filter>Header Files\GameObjects</Filter>
     </ClInclude>
-    <ClInclude Include="Level.h">
+    <ClInclude Include="Vector.h">
+      <Filter>Header Files\Maths</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectTicker.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Framework\AudioManager.h">
-      <Filter>Framework</Filter>
+    <ClInclude Include="Identifier.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Framework\MusicObject.h">
-      <Filter>Framework</Filter>
+    <ClInclude Include="Global.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Framework\SoundObject.h">
-      <Filter>Framework</Filter>
-    </ClInclude>
-    <ClInclude Include="Framework\GameObject.h">
-      <Filter>Framework</Filter>
-    </ClInclude>
-    <ClInclude Include="Framework\BaseLevel.h">
-      <Filter>Framework</Filter>
-    </ClInclude>
-    <ClInclude Include="Framework\VectorHelper.h">
-      <Filter>Framework</Filter>
+    <ClInclude Include="Input.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
