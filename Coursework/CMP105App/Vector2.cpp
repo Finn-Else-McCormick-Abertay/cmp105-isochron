@@ -1,4 +1,4 @@
-#include "Vector.h"
+#include "Vector2.h"
 
 Vector2::Vector2(sf::Vector2f vec) : sf::Vector2f(vec) {}
 Vector2::Vector2() : sf::Vector2f(0, 0) {}

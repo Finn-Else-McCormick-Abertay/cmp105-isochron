@@ -1,6 +1,6 @@
 #pragma once
 #include "GameObject.h"
-#include "Vector.h"
+#include "Vector2.h"
 
 class PhysicsObject : public GameObject {
 public:

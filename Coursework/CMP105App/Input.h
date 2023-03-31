@@ -2,7 +2,7 @@
 
 #include <SFML/Graphics.hpp>
 #include <map>
-#include "Vector.h"
+#include "Vector2.h"
 #include "ObjectTicker.h"
 
 class ObjectTicker;

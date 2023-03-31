@@ -164,7 +164,7 @@
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="ObjectTicker.cpp" />
     <ClCompile Include="PhysicsObject.cpp" />
-    <ClCompile Include="Vector.cpp" />
+    <ClCompile Include="Vector2.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Framework\GameState.h" />
@@ -174,7 +174,7 @@
     <ClInclude Include="ObjectTicker.h" />
     <ClInclude Include="PhysicsObject.h" />
     <ClInclude Include="Identifier.h" />
-    <ClInclude Include="Vector.h" />
+    <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -36,7 +36,7 @@
     <ClCompile Include="Framework\GameState.cpp">
       <Filter>Framework</Filter>
     </ClCompile>
-    <ClCompile Include="Vector.cpp">
+    <ClCompile Include="Vector2.cpp">
       <Filter>Source Files\Maths</Filter>
     </ClCompile>
     <ClCompile Include="PhysicsObject.cpp">
@@ -65,7 +65,7 @@
     <ClInclude Include="PhysicsObject.h">
       <Filter>Header Files\GameObjects</Filter>
     </ClInclude>
-    <ClInclude Include="Vector.h">
+    <ClInclude Include="Vector2.h">
       <Filter>Header Files\Maths</Filter>
     </ClInclude>
     <ClInclude Include="ObjectTicker.h">
