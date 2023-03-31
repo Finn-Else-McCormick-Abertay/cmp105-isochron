@@ -8,6 +8,7 @@ PhysicsObject::PhysicsObject(double mass) {
 
 PhysicsObject::PhysicsObject() : PhysicsObject(1) {}
 
+/*
 void PhysicsObject::physicsUpdate(float delta) {
 	velocity += (acceleration + thisFrameForces) * delta;
 	acceleration += thisFrameForces * delta; // Acceleration is retained between steps, so we can't apply constant forces in full every step
@@ -15,6 +16,7 @@ void PhysicsObject::physicsUpdate(float delta) {
 
 	thisFrameForces = Vector2();
 }
+*/
 
 
 void PhysicsObject::applyImpulse(Vector2 impulse) {

@@ -2,11 +2,11 @@
 
 GameObject::GameObject() {
 	id = Identifier();
-	global::ticker->registerObject(this);
+	global::manager->registerObject(this);
 }
 
 GameObject::~GameObject() {
-	global::ticker->unregisterObject(this);
+	global::manager->deregisterObject(this);
 }
 
 int GameObject::getId() {
@@ -16,5 +16,4 @@ int GameObject::getId() {
 // Default empty forms means children don't have to override them if not necesary
 void GameObject::handleInputEvent(sf::Event* event) {}
 void GameObject::update(float delta) {}
-void GameObject::physicsUpdate(float delta) {}
 void GameObject::render(sf::RenderWindow* window) {}

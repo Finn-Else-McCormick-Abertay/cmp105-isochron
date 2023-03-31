@@ -162,7 +162,7 @@
     <ClCompile Include="Identifier.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Main.cpp" />
-    <ClCompile Include="ObjectTicker.cpp" />
+    <ClCompile Include="Manager.cpp" />
     <ClCompile Include="PhysicsObject.cpp" />
     <ClCompile Include="Vector2.cpp" />
   </ItemGroup>
@@ -171,7 +171,7 @@
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="Input.h" />
-    <ClInclude Include="ObjectTicker.h" />
+    <ClInclude Include="Manager.h" />
     <ClInclude Include="PhysicsObject.h" />
     <ClInclude Include="Identifier.h" />
     <ClInclude Include="Vector2.h" />

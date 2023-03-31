@@ -1,6 +1,4 @@
-﻿  GameState.cpp
-  GameObject.cpp
-  Identifier.cpp
+﻿  GameObject.cpp
   Input.cpp
 \\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Input.cpp(98,61): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
           with
@@ -13,14 +11,12 @@
               T=float
           ]
   Main.cpp
-  ObjectTicker.cpp
+  Manager.cpp
   PhysicsObject.cpp
-\\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsObject.h(26,25): warning C4305: 'argument': truncation from 'double' to 'T'
+\\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsObject.h(25,25): warning C4305: 'argument': truncation from 'double' to 'T'
           with
           [
               T=float
           ]
-  Vector2.cpp
-\\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Vector2.cpp(7,12): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
   Generating Code...
   CMP105App.vcxproj -> \\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\x64\Debug\CMP105App.exe

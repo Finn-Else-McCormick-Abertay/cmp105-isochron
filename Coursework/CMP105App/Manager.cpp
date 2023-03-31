@@ -1,37 +1,31 @@
-#include "ObjectTicker.h"
+#include "Manager.h"
 
-ObjectTicker::ObjectTicker() {
+Manager::Manager() {
 	tickedObjects = std::map<int, GameObject*>();
 }
 
 
-void ObjectTicker::registerObject(GameObject* object) {
+void Manager::registerObject(GameObject* object) {
 	tickedObjects.emplace(object->getId(), object);
 }
-void ObjectTicker::unregisterObject(GameObject* object) {
+void Manager::deregisterObject(GameObject* object) {
 	tickedObjects.erase(object->getId());
 }
 
 
-void ObjectTicker::handleInputEvent(sf::Event* event) {
+void Manager::handleInputEvent(sf::Event* event) {
 	for (std::pair<const int, GameObject*>& pair : tickedObjects) {
 		GameObject* object = pair.second;
 		object->handleInputEvent(event);
 	}
 }
-void ObjectTicker::process(float deltaTime) {
+void Manager::process(float deltaTime) {
 	for (std::pair<const int, GameObject*>& pair : tickedObjects) {
 		GameObject* object = pair.second;
 		object->update(deltaTime);
 	}
 }
-void ObjectTicker::physicsProcess(float deltaTime) {
-	for (std::pair<const int, GameObject*>& pair : tickedObjects) {
-		GameObject* object = pair.second;
-		object->physicsUpdate(deltaTime);
-	}
-}
-void ObjectTicker::render(sf::RenderWindow* window) {
+void Manager::render(sf::RenderWindow* window) {
 	for (std::pair<const int, GameObject*>& pair : tickedObjects) {
 		GameObject* object = pair.second;
 		object->render(window);

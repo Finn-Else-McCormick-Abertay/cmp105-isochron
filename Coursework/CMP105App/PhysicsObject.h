@@ -7,8 +7,7 @@ public:
 	PhysicsObject(double mass);
 	PhysicsObject();
 
-	// Should be called after update so changes to velocity, acceleration etc already have been made
-	void physicsUpdate(float delta);
+	//void physicsUpdate(float delta);
 
 	// Instantaneous change to momentum (for collisions)
 	void applyImpulse(Vector2 impulse);

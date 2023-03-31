@@ -8,7 +8,7 @@ int main()
 
 	// Initialise systems
 	Input input; global::input = &input;
-	ObjectTicker ticker; global::ticker = &ticker;
+	Manager manager; global::manager = &manager;
 	//GameState state; global::state = &state;
 	//AudioManager audioManager;
 
@@ -23,12 +23,11 @@ int main()
 		deltaTime = clock.restart().asSeconds();
 
 		// Call tick functions on all ticked objects
-		global::ticker->process(deltaTime);
-		global::ticker->physicsProcess(deltaTime);
-		global::ticker->render(&window);
+		global::manager->process(deltaTime);
+		global::manager->render(&window);
 
 		//Process input events for the window
-		global::input->update(&window, &ticker); //Input can't use global because then it is loaded before the things it relys on and everything implodes
+		global::input->update(&window, &manager); //Input can't use global because then it is loaded before the things it relys on and everything implodes
 	}
 
 }

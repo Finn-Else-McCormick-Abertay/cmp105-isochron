@@ -1,15 +1,15 @@
 #pragma once
 
 #include "Input.h"
-#include "ObjectTicker.h"
+#include "Manager.h"
 #include "Framework/GameState.h"
 
-// These must be declared here to avoid a circular dependency
+// These must be declared here to avoid a cyclical dependency
 class Input;
-class ObjectTicker;
+class Manager;
 
 namespace global {
 	static Input* input;
-	static ObjectTicker* ticker;
+	static Manager* manager;
 	//static GameState* state;
 }

@@ -42,7 +42,7 @@
     <ClCompile Include="PhysicsObject.cpp">
       <Filter>Source Files\GameObjects</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectTicker.cpp">
+    <ClCompile Include="Manager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Identifier.cpp">
@@ -68,7 +68,7 @@
     <ClInclude Include="Vector2.h">
       <Filter>Header Files\Maths</Filter>
     </ClInclude>
-    <ClInclude Include="ObjectTicker.h">
+    <ClInclude Include="Manager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Identifier.h">

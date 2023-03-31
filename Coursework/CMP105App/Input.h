@@ -3,9 +3,9 @@
 #include <SFML/Graphics.hpp>
 #include <map>
 #include "Vector2.h"
-#include "ObjectTicker.h"
+#include "Manager.h"
 
-class ObjectTicker;
+class Manager;
 
 class Input {
 public:
@@ -42,7 +42,7 @@ private:
 	ButtonState getActionState(Action action);
 
 public:
-	void update(sf::RenderWindow* window, ObjectTicker* ticker);
+	void update(sf::RenderWindow* window, Manager* manager);
 
 	Vector2 getMousePos();
 
