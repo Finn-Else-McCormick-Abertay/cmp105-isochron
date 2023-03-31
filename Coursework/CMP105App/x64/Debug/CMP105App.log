@@ -12,7 +12,7 @@
           ]
   Level.cpp
   Main.cpp
-  Manager.cpp
+  ObjectManager.cpp
   PhysicsObject.cpp
 \\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsObject.h(25,25): warning C4305: 'argument': truncation from 'double' to 'T'
           with

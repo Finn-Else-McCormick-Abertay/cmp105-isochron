@@ -7,7 +7,7 @@
 
 class GameObject;
 
-class Manager {
+class ObjectManager {
 	std::unordered_set<GameObject*> tickedObjects;
 
 public:

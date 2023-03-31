@@ -4,6 +4,8 @@
 
 class Level
 {
+	sf::Texture spriteTexture;
+	Sprite sprite;
 public:
 	void init();
 };

@@ -10,7 +10,7 @@ Input::Input() {
 	setAction(Action::SELECT, sf::Keyboard::Enter);
 }
 
-void Input::update(sf::RenderWindow* window, Manager* manager)
+void Input::update(sf::RenderWindow* window)
 {
 	sf::Event event;
 	while (window->pollEvent(event))
@@ -31,7 +31,7 @@ void Input::update(sf::RenderWindow* window, Manager* manager)
 		case sf::Event::MouseButtonReleased:
 			setMouseState(event.mouseButton.button, false); break;
 		}
-		manager->handleInputEvent(&event); // Handle input for all game objects
+		global::objectManager->handleInputEvent(&event); // Handle input for all game objects
 	}
 	// Progress states
 	for (ButtonState& key : keys) {

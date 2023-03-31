@@ -2,7 +2,7 @@
 #include "Level.h"
 
 // Initialisations for externed global variables from Global.h
-Input* global::input; Manager* global::manager;
+Input* global::input; ObjectManager* global::objectManager;
 
 int main()
 {
@@ -11,7 +11,7 @@ int main()
 
 	// Initialise systems
 	Input input = Input(); global::input = &input;
-	Manager manager = Manager(); global::manager = &manager;
+	ObjectManager objectManager = ObjectManager(); global::objectManager = &objectManager;
 	//GameState state; global::state = &state;
 	//AudioManager audioManager;
 
@@ -19,7 +19,8 @@ int main()
 	sf::Clock clock;
 	float deltaTime;
 
-	GameObject object;
+	Level level;
+	level.init();
 
 	// Game Loop
 	while (window.isOpen())
@@ -28,10 +29,10 @@ int main()
 		deltaTime = clock.restart().asSeconds();
 
 		// Call tick functions on all ticked objects
-		global::manager->process(deltaTime);
-		global::manager->render(&window);
+		global::objectManager->process(deltaTime);
+		global::objectManager->render(&window);
 
 		//Process input events for the window
-		global::input->update(&window, global::manager); //Input can't use global because then it is loaded before the things it relys on and everything implodes
+		global::input->update(&window);
 	}
 }

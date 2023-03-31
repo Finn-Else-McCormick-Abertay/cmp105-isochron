@@ -1,7 +1,7 @@
 #include "GameObject.h"
 
 GameObject::GameObject() {
-	global::manager->registerObject(this);
+	global::objectManager->registerObject(this);
 }
 
 GameObject::GameObject(GameObject* parent) : GameObject() {
@@ -13,7 +13,7 @@ GameObject::GameObject(GameObject* parent) : GameObject() {
 
 GameObject::~GameObject() {
 	if (parent != NULL) { parent->removeChild(this); }
-	global::manager->deregisterObject(this);
+	global::objectManager->deregisterObject(this);
 }
 
 

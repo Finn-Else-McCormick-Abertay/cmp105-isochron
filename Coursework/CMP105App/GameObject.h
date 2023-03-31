@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Global.h"
-#include "Manager.h"
+#include "ObjectManager.h"
 
 #include <SFML/Graphics.hpp>
 #include <vector>

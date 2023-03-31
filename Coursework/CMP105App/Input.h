@@ -1,11 +1,13 @@
 #pragma once
 
+#include "Global.h"
+
 #include <SFML/Graphics.hpp>
 #include <map>
 #include "Vector2.h"
-#include "Manager.h"
+#include "ObjectManager.h"
 
-class Manager;
+class ObjectManager;
 
 class Input {
 public:
@@ -42,7 +44,7 @@ private:
 	ButtonState getActionState(Action action);
 
 public:
-	void update(sf::RenderWindow* window, Manager* manager);
+	void update(sf::RenderWindow* window);
 
 	Vector2 getMousePos();
 
