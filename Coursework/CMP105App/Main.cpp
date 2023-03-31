@@ -1,5 +1,5 @@
 #include "Global.h"
-
+#include "Level.h"
 
 int main()
 {
@@ -15,6 +15,9 @@ int main()
 	// Initialise objects for delta time
 	sf::Clock clock;
 	float deltaTime;
+
+	Level level;
+	level.init();
 
 	// Game Loop
 	while (window.isOpen())
