@@ -159,12 +159,12 @@
   <ItemGroup>
     <ClCompile Include="Framework\GameState.cpp" />
     <ClCompile Include="GameObject.cpp" />
-    <ClCompile Include="Identifier.cpp" />
     <ClCompile Include="Input.cpp" />
     <ClCompile Include="Level.cpp" />
     <ClCompile Include="Main.cpp" />
     <ClCompile Include="Manager.cpp" />
     <ClCompile Include="PhysicsObject.cpp" />
+    <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="Vector2.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -175,7 +175,7 @@
     <ClInclude Include="Level.h" />
     <ClInclude Include="Manager.h" />
     <ClInclude Include="PhysicsObject.h" />
-    <ClInclude Include="Identifier.h" />
+    <ClInclude Include="Sprite.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

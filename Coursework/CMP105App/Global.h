@@ -9,7 +9,7 @@ class Input;
 class Manager;
 
 namespace global {
-	static Input* input;
-	static Manager* manager;
+	extern Input* input;
+	extern Manager* manager;
 	//static GameState* state;
 }

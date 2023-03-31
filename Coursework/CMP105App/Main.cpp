@@ -1,14 +1,17 @@
 #include "Global.h"
 #include "Level.h"
 
+// Initialisations for externed global variables from Global.h
+Input* global::input; Manager* global::manager;
+
 int main()
 {
 	//Create the window
 	sf::RenderWindow window(sf::VideoMode(1200, 675), "ISOCHRON");
 
 	// Initialise systems
-	Input input; global::input = &input;
-	Manager manager; global::manager = &manager;
+	Input input = Input(); global::input = &input;
+	Manager manager = Manager(); global::manager = &manager;
 	//GameState state; global::state = &state;
 	//AudioManager audioManager;
 
@@ -16,8 +19,7 @@ int main()
 	sf::Clock clock;
 	float deltaTime;
 
-	Level level;
-	level.init();
+	GameObject object;
 
 	// Game Loop
 	while (window.isOpen())
@@ -30,7 +32,6 @@ int main()
 		global::manager->render(&window);
 
 		//Process input events for the window
-		global::input->update(&window, &manager); //Input can't use global because then it is loaded before the things it relys on and everything implodes
+		global::input->update(&window, global::manager); //Input can't use global because then it is loaded before the things it relys on and everything implodes
 	}
-
 }

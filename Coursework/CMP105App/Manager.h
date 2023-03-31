@@ -1,17 +1,16 @@
 #pragma once
 
-#include <map>
-#include <SFML/Graphics/RenderWindow.hpp>
 #include "GameObject.h"
 
-class GameObject; // Required to avoid circular dependency
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <unordered_set>
+
+class GameObject;
 
 class Manager {
-	std::map<int, GameObject*> tickedObjects;
+	std::unordered_set<GameObject*> tickedObjects;
 
 public:
-	Manager();
-
 	void registerObject(GameObject* object);
 	void deregisterObject(GameObject* object);
 
