@@ -1,11 +1,12 @@
 #pragma once
 
+#include "Global.h"
+
 #include "Sprite.h"
 
 class Level
 {
-	sf::Texture spriteTexture;
-	Sprite sprite;
+	Sprite sprite1; Sprite sprite2;
 public:
 	void init();
 };

@@ -6,7 +6,7 @@
 #include <SFML/Graphics.hpp>
 #include <vector>
 
-class GameObject : public sf::Transformable {
+class GameObject {
 	GameObject* parent;
 	std::vector<GameObject*> children;
 public:
