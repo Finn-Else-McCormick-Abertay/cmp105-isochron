@@ -2,25 +2,34 @@
 
 #include "Global.h"
 #include "ObjectManager.h"
+#include "TreeNode.h"
 
 #include <SFML/Graphics.hpp>
-#include <vector>
 
-class GameObject {
-	GameObject* parent;
-	std::vector<GameObject*> children;
+class TickedObject {
 public:
-	GameObject();
-	GameObject(GameObject* parent);
-	~GameObject();
+	TickedObject();
+	~TickedObject();
 
 	virtual void handleInputEvent(sf::Event* event);
 	virtual void update(float delta);
+};
+
+class RenderedObject {
+	int renderLayer;
+public:
+	RenderedObject(int renderLayer);
+	RenderedObject();
+	~RenderedObject();
+
 	virtual void render(sf::RenderWindow* window);
 
-	GameObject* getParent();
-	std::vector<GameObject*> getChildren();
+	int getRenderLayer();
+	void setRenderLayer(int renderLayer);
+};
 
-	void addChild(GameObject* child);
-	void removeChild(GameObject* child);
+class GameObject : public TickedObject, public TreeNode, public sf::Transformable {
+public:
+	GameObject(TreeNode* parent);
+	GameObject();
 };

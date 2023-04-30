@@ -2,12 +2,16 @@
 
 #include "Global.h"
 
-#include "Sprite.h"
+#include "Character.h"
+#include "SpriteContainer.h"
+#include "MousePointer.h"
 
 class Level
 {
-	Sprite sprite1; Sprite sprite2;
 public:
+	MousePointer mouse;
+	SpriteContainer sprite;
+	Character character;
 	void init();
 };
 

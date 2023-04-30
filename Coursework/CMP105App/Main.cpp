@@ -16,6 +16,7 @@ int main()
 	sf::Clock clock;
 	float deltaTime;
 
+	// -- temp --
 	Level level;
 	level.init();
 

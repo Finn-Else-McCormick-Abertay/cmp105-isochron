@@ -5,14 +5,21 @@
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <unordered_set>
 
-class GameObject;
+class TickedObject;
+class RenderedObject;
 
 class ObjectManager {
-	std::unordered_set<GameObject*> tickedObjects;
+	std::unordered_set<TickedObject*> tickedObjects;
+
+	static const int MAX_RENDER_LAYER = 1000;
+	std::unordered_set<RenderedObject*> renderOrder[MAX_RENDER_LAYER];
 
 public:
-	void registerObject(GameObject* object);
-	void deregisterObject(GameObject* object);
+	void tickRegisterObject(TickedObject* object);
+	void tickDeregisterObject(TickedObject* object);
+
+	void renderRegisterObject(RenderedObject* object, int renderLayer);
+	void renderDeregisterObject(RenderedObject* object, int renderLayer);
 
 	// Calls handleInputEvent on all ticked objects
 	void handleInputEvent(sf::Event* event);

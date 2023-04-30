@@ -8,24 +8,22 @@ PhysicsObject::PhysicsObject(double mass) {
 
 PhysicsObject::PhysicsObject() : PhysicsObject(1) {}
 
-/*
-void PhysicsObject::physicsUpdate(float delta) {
-	velocity += (acceleration + thisFrameForces) * delta;
-	acceleration += thisFrameForces * delta; // Acceleration is retained between steps, so we can't apply constant forces in full every step
+void PhysicsObject::update(float delta) {
+	velocity += (acceleration + thisFrameImpulse) * delta;
 	setPosition( getPosition() + (velocity * delta) );
 
-	thisFrameForces = Vector2();
+	thisFrameImpulse = Vector2();
 }
-*/
 
 
 void PhysicsObject::applyImpulse(Vector2 impulse) {
-	acceleration += impulse;
+	thisFrameImpulse += impulse;
 }
 
 void PhysicsObject::applyForce(Vector2 force) {
-	thisFrameForces += force;
+	acceleration += force;
 }
+
 
 
 double PhysicsObject::getMass() { return mass; }

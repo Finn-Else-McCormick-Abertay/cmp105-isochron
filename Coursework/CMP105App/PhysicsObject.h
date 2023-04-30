@@ -14,6 +14,9 @@ public:
 	// Change to momentum over the time of the physics step
 	void applyForce(Vector2 force);
 
+	// Step physics
+	void update(float delta);
+
 	double getMass();
 	Vector2 getVelocity();
 	Vector2 getAcceleration();
@@ -36,6 +39,6 @@ protected:
 	Vector2 acceleration;
 
 private:
-	Vector2 thisFrameForces;
+	Vector2 thisFrameImpulse;
 };
 

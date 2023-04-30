@@ -1,2 +1,7 @@
-﻿  ResourceManager.cpp
-  CMP105App.vcxproj -> \\StuHomeEven\HomeDrive4$\2200864\Coursework\CMP105\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\x64\Debug\CMP105App.exe
+﻿  Level.cpp
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsObject.h(28,17): warning C4305: 'argument': truncation from 'double' to 'T'
+          with
+          [
+              T=float
+          ]
+  CMP105App.vcxproj -> D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\x64\Debug\CMP105App.exe
