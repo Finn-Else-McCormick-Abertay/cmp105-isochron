@@ -1,13 +1,14 @@
 #pragma once
 
-#include "PhysicsObject.h"
+#include "ObjectInterfaces.h"
+#include "DynamicBody.h"
 #include "SpriteContainer.h"
 
-class Character : public PhysicsObject {
+class Character : public DynamicBody, public IInputListener {
 public:
 	Character(float mass);
 	Character();
 
-	void handleInput(sf::Event* event);
+	void handleInputEvent(sf::Event* event);
 	void update(float delta);
 };

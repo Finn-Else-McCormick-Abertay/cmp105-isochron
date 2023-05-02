@@ -1,6 +1,6 @@
 #include "SpriteContainer.h"
 
-SpriteContainer::SpriteContainer(std::string textureIdentifier, float tileWidth, float tileHeight, int tileX, int tileY) : RenderedObject(), TickedObject() {
+SpriteContainer::SpriteContainer(std::string textureIdentifier, float tileWidth, float tileHeight, int tileX, int tileY) : IRenderedObject(), ITickedObject() {
 	setTexture(textureIdentifier);
 	this->tileWidth = tileWidth;
 	this->tileHeight = tileHeight;
@@ -14,7 +14,7 @@ SpriteContainer::SpriteContainer(std::string textureIdentifier) : SpriteContaine
 	sf::Vector2u size = getTexture()->getSize();
 	setTileDimensions(size.x, size.y);
 }
-SpriteContainer::SpriteContainer() : sf::Sprite(), RenderedObject() { visible = false; }
+SpriteContainer::SpriteContainer() : sf::Sprite(), IRenderedObject() { visible = false; }
 
 
 void SpriteContainer::setTexture(std::string textureIdentifier) {
@@ -35,6 +35,7 @@ void SpriteContainer::setTilePosition(int tileX, int tileY) {
 }
 
 
+
 void SpriteContainer::update(float delta) {
 	TreeNode* parent = getParent();
 	if (parent != NULL) {
@@ -49,3 +50,5 @@ void SpriteContainer::render(sf::RenderWindow* window) {
 
 bool SpriteContainer::isVisible() { return visible; }
 void SpriteContainer::setVisible(bool newVisible) { visible = newVisible; }
+
+bool SpriteContainer::isObject() { return true; }

@@ -1,34 +1,39 @@
 #include "ObjectManager.h"
 
-void ObjectManager::tickRegisterObject(TickedObject* object) {
-	tickedObjects.insert(object);
-}
-void ObjectManager::tickDeregisterObject(TickedObject* object) {
-	tickedObjects.erase(object);
-}
+void ObjectManager::tickRegisterObject(ITickedObject* object) { tickedObjects.insert(object); }
+void ObjectManager::tickDeregisterObject(ITickedObject* object) { tickedObjects.erase(object); }
 
-void ObjectManager::renderRegisterObject(RenderedObject* object, int renderLayer) {
-	renderOrder[renderLayer].insert(object);
-}
+void ObjectManager::physicsRegisterObject(IPhysicsObject* object) { physicsTickedObjects.insert(object); }
+void ObjectManager::physicsDeregisterObject(IPhysicsObject* object) { physicsTickedObjects.erase(object); }
 
-void ObjectManager::renderDeregisterObject(RenderedObject* object, int renderLayer) {
-	renderOrder[renderLayer].erase(object);
-}
+void ObjectManager::renderRegisterObject(IRenderedObject* object, int renderLayer) { renderOrder[renderLayer].insert(object); }
+void ObjectManager::renderDeregisterObject(IRenderedObject* object, int renderLayer) { renderOrder[renderLayer].erase(object); }
 
+void ObjectManager::registerInputListener(IInputListener* listener) { inputListeners.insert(listener); }
+void ObjectManager::deregisterInputListener(IInputListener* listener) { inputListeners.erase(listener); }
+
+void ObjectManager::registerCollider(ICollider* collider, CollisionLayer layer) { collisionLayers[(int)layer].insert(collider); }
+void ObjectManager::deregisterCollider(ICollider* collider, CollisionLayer layer) { collisionLayers[(int)layer].erase(collider); }
 
 
 void ObjectManager::handleInputEvent(sf::Event* event) {
-	for (TickedObject* object : tickedObjects) {
-		object->handleInputEvent(event);
+	for (IInputListener* listener : inputListeners) {
+		listener->handleInputEvent(event);
 	}
 }
 void ObjectManager::process(float deltaTime) {
-	for (TickedObject* object : tickedObjects) {
+	for (ITickedObject* object : tickedObjects) {
 		object->update(deltaTime);
+	}
+	for (IPhysicsObject* object : physicsTickedObjects) { // This is done in a second step so that all forces for this frame have registered first
+		object->physicsUpdate(deltaTime);
 	}
 }
 void ObjectManager::render(sf::RenderWindow* window) {
 	window->clear();
-	for (auto& map : renderOrder) { for (RenderedObject* object : map) { object->render(window); } }
+	for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
 	window->display();
 }
+
+
+std::unordered_set<ICollider*> ObjectManager::getCollidersInLayer(CollisionLayer layer) { return collisionLayers[(int)layer]; }

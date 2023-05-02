@@ -1,11 +1,12 @@
 #pragma once
 #include "Global.h"
+#include "GameObject.h" //??
 #include "TreeNode.h"
 
 #include <SFML/Graphics.hpp>
 #include <string>
 
-class SpriteContainer : public TreeNode, public TickedObject, public RenderedObject, public sf::Sprite {
+class SpriteContainer : public TreeNode, public ITickedObject, public IRenderedObject, public sf::Sprite {
 	float tileWidth, tileHeight;
 	int tileX, tileY;
 	bool visible;
@@ -25,4 +26,6 @@ public:
 
 	bool isVisible();
 	void setVisible(bool);
+
+	bool isObject();
 };

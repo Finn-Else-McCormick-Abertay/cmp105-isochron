@@ -16,4 +16,6 @@ public:
 
 	void addChild(TreeNode* child);
 	void removeChild(TreeNode* child);
+
+	virtual bool isObject();
 };

@@ -1,25 +1,41 @@
 #pragma once
 
-#include "GameObject.h"
+#include "Constants.h"
+#include "ObjectInterfaces.h"
 
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <unordered_set>
 
-class TickedObject;
-class RenderedObject;
+class ITickedObject;
+class IRenderedObject;
+class IPhysicsObject;
+class IInputListener;
+class ICollider;
 
 class ObjectManager {
-	std::unordered_set<TickedObject*> tickedObjects;
+	std::unordered_set<ITickedObject*> tickedObjects;
+	std::unordered_set<IPhysicsObject*> physicsTickedObjects;
+	std::unordered_set<IInputListener*> inputListeners;
 
-	static const int MAX_RENDER_LAYER = 1000;
-	std::unordered_set<RenderedObject*> renderOrder[MAX_RENDER_LAYER];
+	std::unordered_set<IRenderedObject*> renderOrder[MAX_RENDER_LAYER];
+	std::unordered_set<ICollider*> collisionLayers[MAX_COLLISION_LAYER];
 
 public:
-	void tickRegisterObject(TickedObject* object);
-	void tickDeregisterObject(TickedObject* object);
+	void tickRegisterObject(ITickedObject* object);
+	void tickDeregisterObject(ITickedObject* object);
 
-	void renderRegisterObject(RenderedObject* object, int renderLayer);
-	void renderDeregisterObject(RenderedObject* object, int renderLayer);
+	void physicsRegisterObject(IPhysicsObject* object);
+	void physicsDeregisterObject(IPhysicsObject* object);
+
+	void renderRegisterObject(IRenderedObject* object, int renderLayer);
+	void renderDeregisterObject(IRenderedObject* object, int renderLayer);
+
+	void registerInputListener(IInputListener* listener);
+	void deregisterInputListener(IInputListener* listener);
+
+	void registerCollider(ICollider* collider, CollisionLayer layer);
+	void deregisterCollider(ICollider* collider, CollisionLayer layer);
+
 
 	// Calls handleInputEvent on all ticked objects
 	void handleInputEvent(sf::Event* event);
@@ -29,5 +45,9 @@ public:
 
 	// Calls render on all ticked objects
 	void render(sf::RenderWindow* window);
+
+
+	// Get unordered set of all colliders in given layer
+	std::unordered_set<ICollider*> getCollidersInLayer(CollisionLayer layer);
 };
 

@@ -14,4 +14,3 @@ public:
 	Character character;
 	void init();
 };
-

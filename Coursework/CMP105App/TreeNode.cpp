@@ -35,3 +35,6 @@ void TreeNode::removeChild(TreeNode* child) {
 		children.erase(child);
 	}
 }
+
+
+bool TreeNode::isObject() { return false; }
