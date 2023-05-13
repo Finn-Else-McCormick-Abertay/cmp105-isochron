@@ -13,9 +13,14 @@ class IInputListener;
 class ICollider;
 
 class ObjectManager {
+
+	// Sets of object pointers to be looped through for each type of tick
+
 	std::unordered_set<ITickedObject*> tickedObjects;
 	std::unordered_set<IPhysicsObject*> physicsTickedObjects;
 	std::unordered_set<IInputListener*> inputListeners;
+
+	// Arrays of sets, giving a seperate set for each layer
 
 	std::unordered_set<IRenderedObject*> renderOrder[MAX_RENDER_LAYER];
 	std::unordered_set<ICollider*> collisionLayers[MAX_COLLISION_LAYER];

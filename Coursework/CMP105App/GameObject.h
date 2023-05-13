@@ -12,7 +12,7 @@ public:
 
 	void update(float delta);
 
-	void moveToParentPosition();
+	void moveToParentPosition(); // REMEMBER TO ADD OFFSETS TO THIS
 
 	bool isObject();
 };

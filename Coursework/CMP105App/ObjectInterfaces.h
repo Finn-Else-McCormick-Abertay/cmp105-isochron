@@ -6,7 +6,7 @@
 // Interfaces to allow classes to register their instances with ObjectManager
 
 
-// Hook to update tick. Update will be called every frame as long as object exists.
+// Hook to update tick. update will be called every frame as long as object exists.
 class ITickedObject {
 public:
 	ITickedObject();
@@ -25,6 +25,7 @@ public:
 	virtual void physicsUpdate(float delta) = 0;
 };
 
+// Hook to rendering. Will be rendered every frame
 class IRenderedObject {
 	int renderLayer;
 public:
@@ -38,6 +39,7 @@ public:
 	void setRenderLayer(int renderLayer);
 };
 
+// Hook to input. handleInputEvent will be called for every input event the window recieves
 class IInputListener {
 public:
 	IInputListener();
@@ -46,6 +48,7 @@ public:
 	virtual void handleInputEvent(sf::Event* event) = 0;
 };
 
+// Register as collider to be found by collision checks
 class ICollider {
 	CollisionLayer layer;
 public:

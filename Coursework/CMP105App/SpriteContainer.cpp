@@ -14,7 +14,9 @@ SpriteContainer::SpriteContainer(std::string textureIdentifier) : SpriteContaine
 	sf::Vector2u size = getTexture()->getSize();
 	setTileDimensions(size.x, size.y);
 }
-SpriteContainer::SpriteContainer() : sf::Sprite(), IRenderedObject() { visible = false; }
+SpriteContainer::SpriteContainer() : sf::Sprite(), IRenderedObject() {
+	tileHeight = 0; tileWidth = 0; tileX = 0; tileY = 0; visible = false;
+}
 
 
 void SpriteContainer::setTexture(std::string textureIdentifier) {

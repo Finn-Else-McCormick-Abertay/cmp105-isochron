@@ -1,6 +1,6 @@
 #pragma once
 #include "Global.h"
-#include "GameObject.h" //??
+#include "GameObject.h"
 #include "TreeNode.h"
 
 #include <SFML/Graphics.hpp>
