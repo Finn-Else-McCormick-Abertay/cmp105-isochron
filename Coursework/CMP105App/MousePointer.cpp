@@ -1,10 +1,9 @@
 #include "MousePointer.h"
 
 MousePointer::MousePointer() {
-	mouseSprite = SpriteContainer("gfx/mushroom.png");
-	mouseSprite.setScale(0.2, 0.2);
-	mouseSprite.setRenderLayer(255);
+	mouseSprite.setScale(0.2f, 0.2f);
 	addChild(&mouseSprite);
+	setPosition(-100, -100); // off-screen, so it doesn't appear in the top left corner if the window opens with your cursor outside it
 }
 
 void MousePointer::handleInputEvent(sf::Event* event) {
@@ -21,6 +20,4 @@ void MousePointer::handleInputEvent(sf::Event* event) {
 	}
 }
 
-void MousePointer::render(sf::RenderWindow* window) {
-	window->setMouseCursorVisible(!hideDefaultCursor);
-}
+void MousePointer::render(sf::RenderWindow* window) { window->setMouseCursorVisible(!hideDefaultCursor); }

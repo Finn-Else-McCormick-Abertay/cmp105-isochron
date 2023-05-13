@@ -19,21 +19,20 @@ IPhysicsObject::~IPhysicsObject() {
 
 
 IRenderedObject::IRenderedObject(int renderLayer) {
-	if (renderLayer < 0) { renderLayer = 0; } else if (renderLayer > MAX_RENDER_LAYER) { renderLayer = MAX_RENDER_LAYER; }
-	this->renderLayer = renderLayer;
-	global::objectManager->renderRegisterObject(this, renderLayer);
+	this->renderLayer = std::clamp(renderLayer,0,MAX_RENDER_LAYER);
+	global::objectManager->renderRegisterObject(this, this->renderLayer);
 }
-IRenderedObject::IRenderedObject() : IRenderedObject::IRenderedObject(0) {}
+IRenderedObject::IRenderedObject() : IRenderedObject(0) { }
 
 IRenderedObject::~IRenderedObject() {
 	global::objectManager->renderDeregisterObject(this, renderLayer);
 }
 
-int IRenderedObject::getRenderLayer() { return renderLayer; }
-void IRenderedObject::setRenderLayer(int renderLayer) {
-	global::objectManager->renderDeregisterObject(this, this->renderLayer);
-	this->renderLayer = renderLayer;
-	global::objectManager->renderRegisterObject(this, this->renderLayer);
+int IRenderedObject::getRenderLayer() const { return renderLayer; }
+void IRenderedObject::setRenderLayer(int newRenderLayer) {
+	global::objectManager->renderDeregisterObject(this, renderLayer);
+	renderLayer = newRenderLayer;
+	global::objectManager->renderRegisterObject(this, renderLayer);
 }
 
 
@@ -58,7 +57,7 @@ ICollider::~ICollider() {
 	global::objectManager->deregisterCollider(this, layerFlags);
 }
 
-bool ICollider::isOnCollisionLayer(CollisionLayer layer) { return layerFlags.test((int)layer); }
+bool ICollider::isOnCollisionLayer(CollisionLayer layer) const { return layerFlags.test((int)layer); }
 
 void ICollider::setCollisionLayer(CollisionLayer layer) {
 	if (!isOnCollisionLayer(layer)) {

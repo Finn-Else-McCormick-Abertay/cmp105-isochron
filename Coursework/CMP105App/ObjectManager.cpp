@@ -8,12 +8,8 @@ void ObjectManager::physicsRegisterObject(IPhysicsObject* object) { physicsTicke
 void ObjectManager::physicsDeregisterObject(IPhysicsObject* object) { physicsTickedObjects.erase(object); }
 
 
-void ObjectManager::renderRegisterObject(IRenderedObject* object, int renderLayer) {
-	if (renderLayer >= 0 && renderLayer <= MAX_RENDER_LAYER) { renderOrder[renderLayer].insert(object); }
-}
-void ObjectManager::renderDeregisterObject(IRenderedObject* object, int renderLayer) {
-	if (renderLayer >= 0 && renderLayer <= MAX_RENDER_LAYER) { renderOrder[renderLayer].erase(object); }
-}
+void ObjectManager::renderRegisterObject(IRenderedObject* object, int renderLayer) { renderOrder[renderLayer].insert(object); }
+void ObjectManager::renderDeregisterObject(IRenderedObject* object, int renderLayer) { renderOrder[renderLayer].erase(object); }
 
 
 void ObjectManager::registerInputListener(IInputListener* listener) { inputListeners.insert(listener); }
@@ -47,7 +43,7 @@ void ObjectManager::process(float deltaTime) {
 	for (ITickedObject* object : tickedObjects) {
 		object->update(deltaTime);
 	}
-	for (IPhysicsObject* object : physicsTickedObjects) { // This is done in a second step so that all forces for this frame have already been registered
+	for (IPhysicsObject* object : physicsTickedObjects) { // This is done in a second step so that all forces for this frame have already been set
 		object->physicsUpdate(deltaTime);
 	}
 }

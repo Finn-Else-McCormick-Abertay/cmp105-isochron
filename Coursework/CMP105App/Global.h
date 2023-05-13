@@ -3,7 +3,7 @@
 #include "Input.h"
 #include "ObjectManager.h"
 #include "ResourceManager.h"
-#include "Framework/GameState.h"
+//#include "Framework/GameState.h"
 
 // These must be declared here to avoid a cyclical dependency
 class Input;

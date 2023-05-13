@@ -23,8 +23,8 @@ class ObjectManager {
 
 	// Arrays of sets, giving a seperate set for each layer
 
-	std::unordered_set<IRenderedObject*> renderOrder[MAX_RENDER_LAYER];
-	std::unordered_set<ICollider*> collisionLayers[MAX_COLLISION_LAYER];
+	std::unordered_set<IRenderedObject*> renderOrder[MAX_RENDER_LAYER+1];
+	std::unordered_set<ICollider*> collisionLayers[MAX_COLLISION_LAYER+1];
 
 public:
 	void tickRegisterObject(ITickedObject* object);

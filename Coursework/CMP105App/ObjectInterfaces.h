@@ -37,7 +37,7 @@ public:
 
 	virtual void render(sf::RenderWindow* window) = 0;
 
-	int getRenderLayer();
+	int getRenderLayer() const;
 	void setRenderLayer(int renderLayer);
 };
 
@@ -60,7 +60,7 @@ public:
 	ICollider();
 	~ICollider();
 
-	bool isOnCollisionLayer(CollisionLayer layer);
+	bool isOnCollisionLayer(CollisionLayer layer) const;
 
 	void setCollisionLayer(CollisionLayer layer);
 	void clearCollisionLayer(CollisionLayer layer);

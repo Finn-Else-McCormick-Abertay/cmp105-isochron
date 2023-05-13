@@ -11,4 +11,6 @@ class Collider : public GameObject, public ICollider {
 
 public:
 	void update(float delta);
+
+	//virtual void onCollide(Collider* collider) = 0;
 };
