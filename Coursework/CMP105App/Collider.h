@@ -3,12 +3,12 @@
 #include "Constants.h"
 #include "GameObject.h"
 
-#include <set>
+#include <bitset>
 
 class Collider : public GameObject, public ICollider {
 
-	std::set<CollisionLayer> layer; // Layers collider belongs to
+	std::bitset<MAX_COLLISION_LAYER> maskFlags; // Layers collider checks against
 
-	std::set<CollisionLayer> mask; // Layers collider checks against
-
+public:
+	void update(float delta);
 };

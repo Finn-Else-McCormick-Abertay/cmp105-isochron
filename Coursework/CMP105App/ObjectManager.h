@@ -5,6 +5,7 @@
 
 #include <SFML/Graphics/RenderWindow.hpp>
 #include <unordered_set>
+#include <bitset>
 
 class ITickedObject;
 class IRenderedObject;
@@ -40,6 +41,8 @@ public:
 
 	void registerCollider(ICollider* collider, CollisionLayer layer);
 	void deregisterCollider(ICollider* collider, CollisionLayer layer);
+	void registerCollider(ICollider* collider, std::bitset<MAX_COLLISION_LAYER> layerFlags);
+	void deregisterCollider(ICollider* collider, std::bitset<MAX_COLLISION_LAYER> layerFlags);
 
 
 	// Calls handleInputEvent on all ticked objects

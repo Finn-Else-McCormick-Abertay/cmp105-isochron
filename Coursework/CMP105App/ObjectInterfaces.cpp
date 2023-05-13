@@ -19,6 +19,7 @@ IPhysicsObject::~IPhysicsObject() {
 
 
 IRenderedObject::IRenderedObject(int renderLayer) {
+	if (renderLayer < 0) { renderLayer = 0; } else if (renderLayer > MAX_RENDER_LAYER) { renderLayer = MAX_RENDER_LAYER; }
 	this->renderLayer = renderLayer;
 	global::objectManager->renderRegisterObject(this, renderLayer);
 }
@@ -47,24 +48,32 @@ IInputListener::~IInputListener() {
 
 
 
-ICollider::ICollider(CollisionLayer layer) {
-	if ((int)layer >= MIN_COLLISION_LAYER && (int)layer <= MAX_COLLISION_LAYER) { this->layer = layer; }
-	else { this->layer = CollisionLayer::NoCollision;	}
-
-	global::objectManager->registerCollider(this, layer);
+template<typename...CollisionLayer>
+ICollider::ICollider(CollisionLayer... layer) {
+	((setCollisionLayer(layer)), ...); // Unpack layer arguments, setting each one on self
 }
-ICollider::ICollider() : ICollider(CollisionLayer::NoCollision) {}
+ICollider::ICollider() {}
 
 ICollider::~ICollider() {
-	global::objectManager->deregisterCollider(this, layer);
+	global::objectManager->deregisterCollider(this, layerFlags);
 }
 
-CollisionLayer ICollider::getCollisionLayer() { return layer; }
+bool ICollider::isOnCollisionLayer(CollisionLayer layer) { return layerFlags.test((int)layer); }
 
-void ICollider::setCollisionLayer(CollisionLayer newLayer) {
-	if ((int)newLayer >= MIN_COLLISION_LAYER && (int)newLayer <= MAX_COLLISION_LAYER) {
-		global::objectManager->deregisterCollider(this, layer);
-		layer = newLayer;
+void ICollider::setCollisionLayer(CollisionLayer layer) {
+	if (!isOnCollisionLayer(layer)) {
+		layerFlags.set((int)layer);
 		global::objectManager->registerCollider(this, layer);
 	}
+}
+void ICollider::clearCollisionLayer(CollisionLayer layer) {
+	if (isOnCollisionLayer(layer)) {
+		layerFlags.reset((int)layer);
+		global::objectManager->deregisterCollider(this, layer);
+	}
+}
+void ICollider::replaceCollisionFlags(std::bitset<MAX_COLLISION_LAYER> newFlags) {
+	global::objectManager->deregisterCollider(this, layerFlags);
+	layerFlags = newFlags;
+	global::objectManager->registerCollider(this, layerFlags);
 }

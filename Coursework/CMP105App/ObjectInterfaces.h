@@ -3,6 +3,8 @@
 #include "Global.h"
 #include "Constants.h"
 
+#include <bitset>
+
 // Interfaces to allow classes to register their instances with ObjectManager
 
 
@@ -50,13 +52,18 @@ public:
 
 // Register as collider to be found by collision checks
 class ICollider {
-	CollisionLayer layer;
+	std::bitset<MAX_COLLISION_LAYER> layerFlags; // Bitset representing layers collider belongs to
+
 public:
-	ICollider(CollisionLayer layer);
+	template<typename...CollisionLayer>
+	ICollider(CollisionLayer... layer);
 	ICollider();
 	~ICollider();
 
-	CollisionLayer getCollisionLayer();
+	bool isOnCollisionLayer(CollisionLayer layer);
 
-	void setCollisionLayer(CollisionLayer newLayer);
+	void setCollisionLayer(CollisionLayer layer);
+	void clearCollisionLayer(CollisionLayer layer);
+
+	void replaceCollisionFlags(std::bitset<MAX_COLLISION_LAYER> newFlags);
 };
