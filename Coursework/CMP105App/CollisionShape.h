@@ -1,0 +1,39 @@
+#pragma once
+
+#include "TreeNode.h"
+#include "ObjectInterfaces.h"
+
+#include "Debug.h"
+
+class CollisionShape : public TreeNode, public sf::Drawable, public IRenderedObject {
+	sf::VertexArray vertices; sf::Color color;
+	void draw(sf::RenderTarget& target, sf::RenderStates states) const;
+
+	bool renderShape; bool renderDebug;
+
+protected:
+	std::vector<Vector2> points;
+
+public:
+	CollisionShape();
+	CollisionShape(std::vector<Vector2> points);
+
+	virtual std::vector<Vector2> getPoints() const;
+	virtual std::vector<Vector2> getAxes() const;
+
+	bool intersects(const CollisionShape& shape);
+
+	void render(sf::RenderWindow* window);
+
+	void enableShapeRender(bool enable = true);
+	void enableDebugRender(bool enable = true);
+};
+
+class RectCollisionShape : public CollisionShape {
+public:
+	RectCollisionShape();
+	RectCollisionShape(float left, float top, float width, float height);
+	RectCollisionShape(float width, float height);
+
+	std::vector<Vector2> getAxes() const;
+};

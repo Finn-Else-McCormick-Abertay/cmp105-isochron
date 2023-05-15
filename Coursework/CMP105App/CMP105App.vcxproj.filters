@@ -28,17 +28,23 @@
     <Filter Include="Source Files\UI">
       <UniqueIdentifier>{61d15235-0e01-41b0-bc55-dcc8347eae15}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source Files\Objects\Character">
-      <UniqueIdentifier>{84173214-20d2-448a-8271-f0099e4aebaa}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Header Files\Objects\Character">
-      <UniqueIdentifier>{a9b34623-4337-4254-89f4-d0ea6dbe4086}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Header Files\Objects\Physics">
       <UniqueIdentifier>{ba07c0f0-ce9e-4c18-b7ba-5bc2996dc96f}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source Files\Objects\Physics">
       <UniqueIdentifier>{d077e810-ab2a-47db-b77c-15ed1d01ff75}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Objects\Abstract">
+      <UniqueIdentifier>{19d5a427-3d4b-4031-a3c1-1c4eda52b28f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Objects\Character">
+      <UniqueIdentifier>{a9b34623-4337-4254-89f4-d0ea6dbe4086}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Objects\Abstract">
+      <UniqueIdentifier>{d9e85469-ab8b-4b77-a71c-782f8069ca94}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Objects\Character">
+      <UniqueIdentifier>{84173214-20d2-448a-8271-f0099e4aebaa}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -47,9 +53,6 @@
     </ClCompile>
     <ClCompile Include="ObjectManager.cpp">
       <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="GameObject.cpp">
-      <Filter>Source Files\Objects</Filter>
     </ClCompile>
     <ClCompile Include="Input.cpp">
       <Filter>Source Files</Filter>
@@ -81,17 +84,23 @@
     <ClCompile Include="DynamicBody.cpp">
       <Filter>Source Files\Objects\Physics</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectInterfaces.cpp">
-      <Filter>Source Files\Objects</Filter>
-    </ClCompile>
     <ClCompile Include="Debug.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CollisionShape.cpp">
+      <Filter>Source Files\Objects\Physics</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>Source Files\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectInterfaces.cpp">
+      <Filter>Source Files\Objects\Abstract</Filter>
+    </ClCompile>
+    <ClCompile Include="TreeNode.cpp">
+      <Filter>Source Files\Objects\Abstract</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="GameObject.h">
-      <Filter>Header Files\Objects</Filter>
-    </ClInclude>
     <ClInclude Include="ObjectManager.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -131,11 +140,20 @@
     <ClInclude Include="StaticBody.h">
       <Filter>Header Files\Objects\Physics</Filter>
     </ClInclude>
-    <ClInclude Include="ObjectInterfaces.h">
-      <Filter>Header Files\Objects</Filter>
-    </ClInclude>
     <ClInclude Include="Debug.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CollisionShape.h">
+      <Filter>Header Files\Objects\Physics</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>Header Files\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectInterfaces.h">
+      <Filter>Header Files\Objects\Abstract</Filter>
+    </ClInclude>
+    <ClInclude Include="TreeNode.h">
+      <Filter>Header Files\Objects\Abstract</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

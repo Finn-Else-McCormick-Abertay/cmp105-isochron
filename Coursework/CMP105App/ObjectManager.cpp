@@ -22,12 +22,12 @@ void ObjectManager::registerCollider(ICollider* collider, CollisionLayer layer) 
 void ObjectManager::deregisterCollider(ICollider* collider, CollisionLayer layer) {
 	if ((int)layer >= 0 && (int)layer <= MAX_COLLISION_LAYER) { collisionLayers[(int)layer].erase(collider); }
 }
-void ObjectManager::registerCollider(ICollider* collider, std::bitset<MAX_COLLISION_LAYER> layerFlags) {
+void ObjectManager::registerCollider(ICollider* collider, LayerFlags layerFlags) {
 	for (int layer = 0; layer < MAX_COLLISION_LAYER; layer++) {
 		if (layerFlags[layer]) { collisionLayers[layer].insert(collider); }
 	}
 }
-void ObjectManager::deregisterCollider(ICollider* collider, std::bitset<MAX_COLLISION_LAYER> layerFlags) {
+void ObjectManager::deregisterCollider(ICollider* collider, LayerFlags layerFlags) {
 	for (int layer = 0; layer < MAX_COLLISION_LAYER; layer++) {
 		if (layerFlags[layer]) { collisionLayers[layer].erase(collider); }
 	}
@@ -47,11 +47,26 @@ void ObjectManager::process(float deltaTime) {
 		object->physicsUpdate(deltaTime);
 	}
 }
-void ObjectManager::render(sf::RenderWindow* window) {
-	window->clear();
+void ObjectManager::render() {
+	window->clear(sf::Color::White);
 	for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
+	for (auto it = debugRenderQueue.cbegin(), next_it = it; it != debugRenderQueue.cend(); it = next_it) {
+		++next_it; // This weird loop structure is necessary to allow us to erase from the map while looping through it
+		sf::Drawable* drawable = it->first;
+		window->draw(*drawable); debugRenderQueue[drawable]--;
+		if (debugRenderQueue[drawable] <= 0) { debugRenderQueue.erase(drawable); delete drawable; }
+	}
 	window->display();
 }
 
 
 std::unordered_set<ICollider*> ObjectManager::getCollidersInLayer(CollisionLayer layer) { return collisionLayers[(int)layer]; }
+
+void ObjectManager::addDebugDraw(sf::Drawable* drawable, unsigned int frames) { debugRenderQueue.insert_or_assign(drawable, frames); }
+
+void ObjectManager::setWindow(sf::RenderWindow* newWindow) { window = newWindow; }
+
+void ObjectManager::setActiveCamera(sf::View* view) {
+	if (view == nullptr) { window->setView(window->getDefaultView()); }
+	else { window->setView(*view); }
+}

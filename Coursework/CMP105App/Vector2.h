@@ -16,7 +16,7 @@ public:
 
 	static const double magnitude(const Vector2&); const double magnitude();
 	static const Vector2 normalised(const Vector2&); const Vector2 normalised();
-	static const Vector2 rotatedBy(const Vector2&, const double angle); const Vector2 rotatedBy(const double angle);
+	static const Vector2 rotatedBy(const Vector2&, const double angle); const Vector2 rotatedBy(const double angle); // TODO - check if this is right (sfml uses degrees)
 
 	static const double dot(const Vector2& firstVector, const Vector2& secondVector); const double dot(const Vector2 otherVector);
 	static const double cross(const Vector2& firstVector, const Vector2& secondVector); const double cross(const Vector2 otherVector);

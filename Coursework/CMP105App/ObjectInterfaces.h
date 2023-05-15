@@ -5,6 +5,7 @@
 
 #include <bitset>
 
+
 // Interfaces to allow classes to register their instances with ObjectManager
 
 
@@ -52,7 +53,7 @@ public:
 
 // Register as collider to be found by collision checks
 class ICollider {
-	std::bitset<MAX_COLLISION_LAYER> layerFlags; // Bitset representing layers collider belongs to
+	LayerFlags layerFlags; // Bitset representing layers collider belongs to
 
 public:
 	template<typename...CollisionLayer>
@@ -65,5 +66,5 @@ public:
 	void setCollisionLayer(CollisionLayer layer);
 	void clearCollisionLayer(CollisionLayer layer);
 
-	void replaceCollisionFlags(std::bitset<MAX_COLLISION_LAYER> newFlags);
+	void replaceCollisionFlags(LayerFlags newFlags);
 };

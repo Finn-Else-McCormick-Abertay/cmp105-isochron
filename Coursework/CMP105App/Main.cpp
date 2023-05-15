@@ -13,6 +13,8 @@ int main() {
 	global::input = new Input();
 	global::objectManager = new ObjectManager();
 
+	global::objectManager->setWindow(&window);
+
 	{ // Game scope (all ticked objects must be defined inside here so they leave the stack before the objectManager is deleted)
 		sf::Clock clock;
 		float deltaTime;
@@ -24,12 +26,14 @@ int main() {
 		// Game Loop
 		while (window.isOpen())
 		{
+			level.update();
+
 			// Calculate delta time in seconds and restart the clock.
 			deltaTime = clock.restart().asSeconds();
 
 			// Call tick functions on all ticked objects
 			global::objectManager->process(deltaTime);
-			global::objectManager->render(&window);
+			global::objectManager->render();
 
 			//Process input events for the window
 			global::input->update(&window);

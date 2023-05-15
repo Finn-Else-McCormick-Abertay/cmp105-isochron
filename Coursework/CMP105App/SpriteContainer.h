@@ -1,12 +1,13 @@
 #pragma once
 #include "Global.h"
-#include "GameObject.h"
+#include "TreeNode.h"
+#include "ObjectInterfaces.h"
 
 #include <SFML/Graphics.hpp>
 #include <string>
 #include "Vector2.h"
 
-class SpriteContainer : public GameObject, public IRenderedObject {
+class SpriteContainer : public TreeNode, public IRenderedObject {
 	sf::Sprite sprite;
 
 	float tileWidth, tileHeight;
@@ -26,7 +27,6 @@ public:
 	void setTilePosition(int tileX, int tileY);
 	void setTilePosition(const Vector2& tilePos);
 
-	void update(float delta);
 	void render(sf::RenderWindow* window);
 
 	bool isVisible();

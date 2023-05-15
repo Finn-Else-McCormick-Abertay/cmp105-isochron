@@ -1,6 +1,6 @@
-#include "DynamicBody.h"
+#include "PhysicsBody.h"
 
-DynamicBody::DynamicBody(double mass, bool useGravity) : IPhysicsObject() {
+PhysicsBody::PhysicsBody(double mass, bool useGravity) : IPhysicsObject() {
 	// Set defaults
 	physicsPaused = false;
 	this->useGravity = useGravity;
@@ -9,21 +9,21 @@ DynamicBody::DynamicBody(double mass, bool useGravity) : IPhysicsObject() {
 	this->velocity = Vector2();
 	//this->angularVelocity = 0;
 }
-DynamicBody::DynamicBody(double mass) : DynamicBody(mass, true) {}
-DynamicBody::DynamicBody(bool useGravity) : DynamicBody(1, useGravity) {}
-DynamicBody::DynamicBody() : DynamicBody(1,true) {}
+PhysicsBody::PhysicsBody(double mass) : PhysicsBody(mass, true) {}
+PhysicsBody::PhysicsBody(bool useGravity) : PhysicsBody(1, useGravity) {}
+PhysicsBody::PhysicsBody() : PhysicsBody(1,true) {}
 
 
 // Apply force for this frame
-void DynamicBody::applyForce(Vector2 force, Vector2 point) {
-	Vector2 relativePoint = point - getPosition(); // Point of application relative to origin
+void PhysicsBody::applyForce(Vector2 force, Vector2 point) {
+	Vector2 relativePoint = point - TreeNode::getPosition(); // Point of application relative to origin
 	thisFrameForces.push_back({ force,relativePoint });
 }
-void DynamicBody::applyForce(Vector2 force) {
+void PhysicsBody::applyForce(Vector2 force) {
 	thisFrameForces.push_back({force,Vector2(0,0)});
 }
 
-void DynamicBody::physicsUpdate(float deltaTime) {
+void PhysicsBody::physicsUpdate(float deltaTime) {
 	if (physicsPaused) { return; }
 
 	if (useGravity) { applyForce(DEFAULT_GRAVITY);	}
@@ -60,14 +60,18 @@ void DynamicBody::physicsUpdate(float deltaTime) {
 
 	//double torque = relativePoint.cross(force);
 
-	setPosition( getPosition() + deltaPosition );
+	TreeNode::move(deltaPosition);
 
 	thisFrameForces.clear();
 }
 
-double DynamicBody::getMass() { return mass; }
-Vector2 DynamicBody::getVelocity() { return velocity; }
+void PhysicsBody::onCollide(Collider* collider, CollisionLayer layer) {
+
+}
+
+double PhysicsBody::getMass() { return mass; }
+Vector2 PhysicsBody::getVelocity() { return velocity; }
 //double DynamicBody::getAngularVelocity() { return angularVelocity; }
 
-void DynamicBody::setMass(double newMass) { if (newMass != 0) { mass = newMass; } }
+void PhysicsBody::setMass(double newMass) { if (newMass != 0) { mass = newMass; } }
 //void DynamicBody::setAngularMass(double newAngularMass) { if (newAngularMass != 0) { angularMass = newAngularMass; } }

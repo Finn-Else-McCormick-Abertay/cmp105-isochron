@@ -71,7 +71,7 @@ void ICollider::clearCollisionLayer(CollisionLayer layer) {
 		global::objectManager->deregisterCollider(this, layer);
 	}
 }
-void ICollider::replaceCollisionFlags(std::bitset<MAX_COLLISION_LAYER> newFlags) {
+void ICollider::replaceCollisionFlags(LayerFlags newFlags) {
 	global::objectManager->deregisterCollider(this, layerFlags);
 	layerFlags = newFlags;
 	global::objectManager->registerCollider(this, layerFlags);

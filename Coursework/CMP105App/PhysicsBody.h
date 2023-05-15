@@ -1,7 +1,9 @@
 #pragma once
 
 #include "Constants.h"
-#include "GameObject.h"
+#include "TreeNode.h"
+#include "ObjectInterfaces.h"
+#include "Collider.h"
 
 #include "Vector2.h"
 #include <vector>
@@ -9,7 +11,7 @@
 #define _USE_MATH_DEFINES
 #include <math.h>
 
-class DynamicBody : public GameObject, public IPhysicsObject {
+class PhysicsBody : public TreeNode, public Collider, public IPhysicsObject {
 protected:
 	bool physicsPaused;
 	bool useGravity;
@@ -27,15 +29,17 @@ protected:
 	std::vector<std::pair<Vector2, Vector2>> thisFrameForces;
 
 public:
-	DynamicBody(double mass, bool useGravity);
-	DynamicBody(double mass);
-	DynamicBody(bool useGravity);
-	DynamicBody();
+	PhysicsBody(double mass, bool useGravity);
+	PhysicsBody(double mass);
+	PhysicsBody(bool useGravity);
+	PhysicsBody();
 
 	void applyForce(Vector2 force, Vector2 point);
 	void applyForce(Vector2 force);
 
 	void physicsUpdate(float delta);
+
+	void onCollide(Collider* collider, CollisionLayer layer);
 
 	double getMass();
 	Vector2 getVelocity();

@@ -1,26 +1,39 @@
 #pragma once
+
+#include "Vector2.h"
 #include <unordered_set>
 
-class TreeNode {
+#include <SFML/Graphics.hpp>
+
+#include "Debug.h"
+
+class TreeNode : public sf::Transformable {
 	TreeNode* parent;
 	std::unordered_set<TreeNode*> children;
+
+	Vector2 positionOffset;
+	float rotationOffset = 0;
+
+	void pinToParent();
+	void repinChildren();
 
 public:
 	TreeNode(TreeNode* parent);
 	TreeNode();
 	~TreeNode();
 
-	TreeNode* getParent();
-	std::unordered_set<TreeNode*> getChildren();
-	bool hasChild(TreeNode* child);
+	TreeNode* getParent() const;
+	std::unordered_set<TreeNode*> getChildren() const;
+	bool hasChild(TreeNode* child) const;
 
-	void addChild(TreeNode* child);
-	void removeChild(TreeNode* child);
+	virtual void addChild(TreeNode* child);
+	virtual void removeChild(TreeNode* child);
 
-	// If true, transformation functions will be valid on that node.
-	virtual bool isObject();
+	void setPosition(float x, float y);
+	void setPosition(const sf::Vector2f& pos);
+	void setRotation(float angle);
 
-	/* This is a bit of a bodge, I should really come back and refactor this.
-		It has to be like this because sprites can't be GameObjects, due
-		to both sf::Sprite and GameObject inheriting sf::Transformable. */
+	void move(float offsetX, float offsetY);
+	void move(const sf::Vector2f& offset);
+	void rotate(float angle);
 };

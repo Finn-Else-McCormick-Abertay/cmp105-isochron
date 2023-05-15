@@ -1,6 +1,6 @@
 #include "SpriteContainer.h"
 
-SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier, float tileWidth, float tileHeight, int tileX, int tileY) : IRenderedObject(renderLayer), GameObject() {
+SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier, float tileWidth, float tileHeight, int tileX, int tileY) : IRenderedObject(renderLayer) {
 	setTexture(textureIdentifier);
 	this->tileWidth = tileWidth;
 	this->tileHeight = tileHeight;
@@ -14,7 +14,7 @@ SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier)
 	sf::Vector2u size = sprite.getTexture()->getSize();
 	setTileDimensions(size.x, size.y);
 }
-SpriteContainer::SpriteContainer() : IRenderedObject(), GameObject() {
+SpriteContainer::SpriteContainer() : IRenderedObject() {
 	tileHeight = 0; tileWidth = 0; tileX = 0; tileY = 0; visible = false;
 }
 
@@ -39,9 +39,6 @@ void SpriteContainer::setTilePosition(int tileX, int tileY) {
 void SpriteContainer::setTilePosition(const Vector2& tilePos) { setTilePosition(tilePos.x, tilePos.y); }
 
 
-
-void SpriteContainer::update(float delta) {
-}
 
 void SpriteContainer::render(sf::RenderWindow* window) {
 	sprite.setPosition(getPosition());
