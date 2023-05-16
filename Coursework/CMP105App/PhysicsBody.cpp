@@ -1,15 +1,15 @@
 #include "PhysicsBody.h"
 
-PhysicsBody::PhysicsBody(double mass, bool useGravity) : IPhysicsObject() {
+PhysicsBody::PhysicsBody(float mass, float elasticity, bool useGravity) : IPhysicsObject() {
 	// Set defaults
 	physicsPaused = false;
-	this->useGravity = useGravity;
-	this->mass = mass;
-	//this->angularMass = angularMass;
+	this->useGravity = useGravity; gravityVector = DEFAULT_GRAVITY;
+	setMass(mass);
 	this->velocity = Vector2();
-	//this->angularVelocity = 0;
+	this->elasticity = elasticity;
 }
-PhysicsBody::PhysicsBody(double mass) : PhysicsBody(mass, true) {}
+PhysicsBody::PhysicsBody(float mass, float elasticity) : PhysicsBody(mass, elasticity, true) {}
+PhysicsBody::PhysicsBody(float mass) : PhysicsBody(mass, 0, true) {}
 PhysicsBody::PhysicsBody(bool useGravity) : PhysicsBody(1, useGravity) {}
 PhysicsBody::PhysicsBody() : PhysicsBody(1,true) {}
 
@@ -19,25 +19,19 @@ void PhysicsBody::applyForce(Vector2 force, Vector2 point) {
 	Vector2 relativePoint = point - TreeNode::getPosition(); // Point of application relative to origin
 	thisFrameForces.push_back({ force,relativePoint });
 }
-void PhysicsBody::applyForce(Vector2 force) {
-	thisFrameForces.push_back({force,Vector2(0,0)});
-}
+void PhysicsBody::applyForce(Vector2 force) { thisFrameForces.push_back({ force, Vector2() }); }
 
-void PhysicsBody::physicsUpdate(float deltaTime) {
-	if (physicsPaused) { return; }
-
-	if (useGravity) { applyForce(DEFAULT_GRAVITY);	}
-
+Vector2 PhysicsBody::calculateResultant(std::vector<std::pair<Vector2, Vector2>> forces) const {
 	//double resultantTorque = 0;
 	Vector2 resultantForce;
-	for (auto& pair : thisFrameForces) {
+	for (auto& pair : forces) {
 		Vector2 force = pair.first;
-		//Vector2 relativePoint = pair.second;
+		Vector2 relativePoint = pair.second;
 
 		//double angle = force.angleTo(relativePoint);
-		//double distance = relativePoint.magnitude();//??
+		//double distance = relativePoint.magnitude();
 		//double mag = force.magnitude();
-		
+
 		//double forcePerpendicular = sin(angle)*mag;
 		//double forceParallel = cos(angle)*mag;
 
@@ -48,30 +42,94 @@ void PhysicsBody::physicsUpdate(float deltaTime) {
 
 		resultantForce += force;
 	}
+	return resultantForce;
+}
 
-	//Vector2 acceleration = Vector2(resultantForce.x / mass, resultantForce.y / mass);
-	Vector2 acceleration = Vector2(resultantForce.x, resultantForce.y);
-	velocity += acceleration * deltaTime;
-	Vector2 deltaPosition = velocity * deltaTime;
+void PhysicsBody::physicsUpdate(float deltaTime) {
+	if (!physicsPaused) {
 
-	//std::cout << velocity.x << " " << velocity.y << std::endl;
+		if (useGravity) { applyForce(gravityVector); }
 
-	//angularVelocity += resultantTorque * deltaTime;
+		Vector2 resultantForce = calculateResultant(thisFrameForces);
 
-	//double torque = relativePoint.cross(force);
+		Vector2 acceleration = resultantForce * inverseMass;
+		velocity += acceleration * deltaTime;
 
-	TreeNode::move(deltaPosition);
+		std::vector<std::pair<Vector2, Vector2>> collisionForces = {};
+		Vector2 resultantFriction;
+		for (const std::pair<Collider*, Vector2>& pair : getThisFrameCollisions()) {
+			Collider* collider = pair.first;
+			try {
+				/* Momentum is technically being lost in this operation, but, as long as the other collider is also trying to collide with this
+				   one, it will balance itself out and momentum will be conserved. It doesn't matter when colliding with the infinite-mass walls. */
+
+				PhysicsBody* body = (PhysicsBody*)collider; Vector2 normal = pair.second;
+				float coefficientOfRestitution = elasticity * body->getElasticity(); // This might potentially be slightly wrong (?) but right now it's fine
+				Vector2 relativeVelocity = velocity - body->getVelocity();
+				Vector2 dir = normal.normalised();
+				float impulseStrength = Vector2(relativeVelocity * -(1 + coefficientOfRestitution)).dot(dir) / (inverseMass + body->getInverseMass());
+				collisionForces.push_back({ dir * impulseStrength, Vector2() });
+
+				Vector2 edge = Vector2(-normal.y, normal.x).normalised();
+				float velocityAlongEdge = relativeVelocity.dot(edge);
+				if (velocityAlongEdge > 0) { edge = -edge; }
+				velocityAlongEdge = std::abs(velocityAlongEdge);
+				debug::drawLine(getPosition(), getPosition() + edge * velocityAlongEdge);
+				float coefficientOfFriction = 0.2;
+				Vector2 friction = edge * std::min(velocityAlongEdge, impulseStrength * coefficientOfFriction);
+
+				resultantFriction += friction;
+			}
+			catch (int code) { debug::print("Collision between ", this, " and ", collider, " threw exception : ", code); }
+			// The try/catch is to catch any potential exception from casting the collider pointer to a physics body pointer
+		}
+
+		// The force from collisions is calculated seperately because it can't be scaled by delta time
+		// (since the collision needs to fully resolve during this frame)
+		Vector2 collisionResultantForce = calculateResultant(collisionForces);
+
+		velocity += resultantFriction;
+		velocity += collisionResultantForce * inverseMass; // Collision response not delta scaled
+		Vector2 deltaPosition = velocity * deltaTime;
+
+		//angularVelocity += resultantTorque * deltaTime;
+		//double torque = relativePoint.cross(force);
+
+		TreeNode::move(deltaPosition);
+
+		//debug::drawText(debug::asString(velocity), getPosition() + Vector2(0, 10));
+	}
 
 	thisFrameForces.clear();
 }
 
-void PhysicsBody::onCollide(Collider* collider, CollisionLayer layer) {
+/*
+void PhysicsBody::onCollide(Collider* collider, CollisionLayer layer, Vector2& normal) {
+	//Collider::onCollide(collider, layer, normal);
+	try {
+		PhysicsBody* body = (PhysicsBody*)collider;
+		float coefficientOfRestitution = elasticity * body->getElasticity();
+		Vector2 relativeVelocity = getVelocity() - body->getVelocity();
+		float impulseStrength = Vector2(relativeVelocity * -(1 + coefficientOfRestitution)).dot(normal) / (inverseMass + body->getInverseMass());
+		Vector2 dir = normal.normalised();
 
+		// -- not completing the full movement because force is applied via delta (?) --
+		applyForce(dir * impulseStrength);
+		body->applyForce(-dir * impulseStrength);
+	}
+	catch (int code) { debug::print("Collision between ", this, " and ", collider, " threw exception : ", code); }
 }
+*/
 
-double PhysicsBody::getMass() { return mass; }
-Vector2 PhysicsBody::getVelocity() { return velocity; }
+float PhysicsBody::getMass() { return mass; }
+float PhysicsBody::getInverseMass() { return inverseMass; }
+float PhysicsBody::getElasticity() { return elasticity; }
+Vector2 PhysicsBody::getVelocity() const { return velocity; }
 //double DynamicBody::getAngularVelocity() { return angularVelocity; }
 
-void PhysicsBody::setMass(double newMass) { if (newMass != 0) { mass = newMass; } }
+void PhysicsBody::setMass(float newMass) {
+	mass = newMass;
+	if (newMass >= INFINITY) { inverseMass = 0; }
+	else { inverseMass = 1 / newMass; }
+}
 //void DynamicBody::setAngularMass(double newAngularMass) { if (newAngularMass != 0) { angularMass = newAngularMass; } }

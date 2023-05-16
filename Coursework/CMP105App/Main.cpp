@@ -26,10 +26,10 @@ int main() {
 		// Game Loop
 		while (window.isOpen())
 		{
-			level.update();
-
 			// Calculate delta time in seconds and restart the clock.
 			deltaTime = clock.restart().asSeconds();
+
+			level.update(deltaTime);
 
 			// Call tick functions on all ticked objects
 			global::objectManager->process(deltaTime);

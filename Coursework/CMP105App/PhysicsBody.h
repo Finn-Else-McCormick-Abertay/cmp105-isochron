@@ -7,19 +7,25 @@
 
 #include "Vector2.h"
 #include <vector>
-
 #define _USE_MATH_DEFINES
 #include <math.h>
 
-class PhysicsBody : public TreeNode, public Collider, public IPhysicsObject {
+#include "Debug.h"
+
+class PhysicsBody : public Collider, public IPhysicsObject {
 protected:
 	bool physicsPaused;
 	bool useGravity;
 
+	Vector2 gravityVector;
+
 	// Mass in kg
-	double mass;
-	// Angular mass (moment of inertia) in kg/m^2
-	//double angularMass;
+	float mass; float inverseMass; // We use pre-calculated inverse mass both because it is cheaper and because it lets us easily represent infinite-mass bodies
+	// Inertia tensor (moment of inertia) in kg/m^2
+	//float inertiaTensor; float inverseInertiaTensor;
+
+	// Elasticity (coefficient of restitution)
+	float elasticity;
 
 	// Linear velocity in pixels per second
 	Vector2 velocity;
@@ -28,9 +34,12 @@ protected:
 
 	std::vector<std::pair<Vector2, Vector2>> thisFrameForces;
 
+	Vector2 calculateResultant(std::vector<std::pair<Vector2, Vector2>> forces) const; // Seperated into its own function because it's needed twice in physicsUpdate
+
 public:
-	PhysicsBody(double mass, bool useGravity);
-	PhysicsBody(double mass);
+	PhysicsBody(float mass, float elasticity, bool useGravity);
+	PhysicsBody(float mass, float elasticity);
+	PhysicsBody(float mass);
 	PhysicsBody(bool useGravity);
 	PhysicsBody();
 
@@ -39,13 +48,14 @@ public:
 
 	void physicsUpdate(float delta);
 
-	void onCollide(Collider* collider, CollisionLayer layer);
+	//void onCollide(Collider* collider, CollisionLayer layer, Vector2& normal) override;
 
-	double getMass();
-	Vector2 getVelocity();
-	//double getAngularVelocity();
+	float getMass(); float getInverseMass();
+	float getElasticity();
+	Vector2 getVelocity() const;
+	//float getAngularVelocity();
 
-	void setMass(double newMass);
-	//void setAngularMass(double newAngularMass);
+	void setMass(float newMass);
+	//void setAngularMass(float newAngularMass);
 };
 

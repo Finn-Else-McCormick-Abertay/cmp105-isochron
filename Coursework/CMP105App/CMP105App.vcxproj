@@ -171,7 +171,7 @@
     <ClCompile Include="MousePointer.cpp" />
     <ClCompile Include="ObjectInterfaces.cpp" />
     <ClCompile Include="ObjectManager.cpp" />
-    <ClCompile Include="DynamicBody.cpp" />
+    <ClCompile Include="PhysicsBody.cpp" />
     <ClCompile Include="ResourceManager.cpp" />
     <ClCompile Include="SpriteContainer.cpp" />
     <ClCompile Include="Vector2.cpp" />
@@ -190,10 +190,9 @@
     <ClInclude Include="ObjectInterfaces.h" />
     <ClInclude Include="ObjectManager.h" />
     <ClInclude Include="Constants.h" />
-    <ClInclude Include="DynamicBody.h" />
+    <ClInclude Include="PhysicsBody.h" />
     <ClInclude Include="ResourceManager.h" />
     <ClInclude Include="SpriteContainer.h" />
-    <ClInclude Include="StaticBody.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

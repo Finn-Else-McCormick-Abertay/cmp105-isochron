@@ -3,6 +3,8 @@
 #include "TreeNode.h"
 #include "ObjectInterfaces.h"
 
+#include <utility>
+
 #include "Debug.h"
 
 class CollisionShape : public TreeNode, public sf::Drawable, public IRenderedObject {
@@ -18,10 +20,12 @@ public:
 	CollisionShape();
 	CollisionShape(std::vector<Vector2> points);
 
-	virtual std::vector<Vector2> getPoints() const;
+	std::vector<Vector2> getPoints() const;
+	std::vector<Vector2> getEdges() const;
+	std::vector<Vector2> getNormals() const;
 	virtual std::vector<Vector2> getAxes() const;
 
-	bool intersects(const CollisionShape& shape);
+	std::pair<bool, Vector2> intersects(const CollisionShape& shape);
 
 	void render(sf::RenderWindow* window);
 

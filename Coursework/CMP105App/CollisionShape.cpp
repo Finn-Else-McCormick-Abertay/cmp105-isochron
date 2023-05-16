@@ -18,42 +18,49 @@ std::vector<Vector2> CollisionShape::getPoints() const {
 	return worldspacePoints;
 }
 
-std::vector<Vector2> CollisionShape::getAxes() const {
-	std::vector<Vector2> axes;
-	std::vector<Vector2> worldspacePoints = CollisionShape::getPoints(); // Always use CollisionShape one even if overwritten later
+std::vector<Vector2> CollisionShape::getEdges() const {
+	std::vector<Vector2> edges;
+	std::vector<Vector2> worldspacePoints = getPoints();
 	for (int i = 0; i < worldspacePoints.size(); i++) {
 		Vector2 thisPoint = worldspacePoints[i];
 		int nextIndex = i + 1; if (nextIndex >= worldspacePoints.size()) { nextIndex = 0; }
 		Vector2 nextPoint = worldspacePoints[nextIndex];
 
 		Vector2 edge = nextPoint - thisPoint;
-		Vector2 normal = Vector2(edge.y, -edge.x);
-		axes.push_back(normal);
+		edges.push_back(edge);
 	}
-	return axes;
+	return edges;
 }
+std::vector<Vector2> CollisionShape::getNormals() const {
+	std::vector<Vector2> edges = getEdges();
+	std::vector<Vector2> normals;
+	for (Vector2& edge : edges) { normals.push_back(Vector2(edge.y, -edge.x)); }
+	return normals;
+}
+std::vector<Vector2> CollisionShape::getAxes() const { return getNormals(); }
 
-bool CollisionShape::intersects(const CollisionShape& shape) {
+std::pair<bool, Vector2> CollisionShape::intersects(const CollisionShape& shape) {
 	std::vector<Vector2> points[2] = { getPoints(), shape.getPoints() };
 	std::vector<Vector2> axes[2] = { getAxes(), shape.getAxes() };
+
+	float minOverlapDistance = INFINITY; Vector2 collisionNormal;
 
 	for (int i = 0; i < 2; i++) {
 		int axisNum = 0;
 		for (Vector2& axis : axes[i]) {
 			if (renderDebug) {
 				sf::Color axisColour = (i == 0 ? sf::Color(255, 0, 0, 50) : sf::Color(0, 0, 255, 50));
-				Vector2 unit = axis.normalised(); float offset = 15; Vector2 offsetVector = { unit.x * offset, unit.y * offset };
+				Vector2 offsetVector = axis.normalised() * 15.0f;
 				Vector2 originPoint = (i == 0 ? getPosition() : shape.getPosition());
 				debug::drawLine(originPoint + offsetVector, originPoint + offsetVector + axis, 10, axisColour);
 				debug::drawText(std::to_string(axisNum),originPoint + offsetVector + axis, 15, axisColour);
 			}
-			double min[2] = {INFINITY, INFINITY}; double max[2] = {-INFINITY, -INFINITY};
+			float min[2] = {INFINITY, INFINITY}; float max[2] = {-INFINITY, -INFINITY};
 			for (int j = 0; j < 2; j++) {
 				for (Vector2& point : points[j]) {
-					double scalarComponent = (point.x * axis.x + point.y * axis.y) / (pow(axis.x, 2) + pow(axis.y, 2));
-					Vector2 projection(scalarComponent * axis.x, scalarComponent * axis.y); // Project point onto axis
+					Vector2 projection = axis * (float)((point.x * axis.x + point.y * axis.y) / (pow(axis.x, 2) + pow(axis.y, 2))); // Project point onto axis
 
-					double dotProduct = projection.dot(axis); // Get position of point along axis as scalar value
+					float dotProduct = projection.dot(axis); // Get position of point along axis as scalar value
 					min[j] = std::min(min[j], dotProduct); // Get furthest left point on the line (for given shape)
 					max[j] = std::max(max[j], dotProduct); // Get furthest right point on the line (for given shape)
 
@@ -68,14 +75,21 @@ bool CollisionShape::intersects(const CollisionShape& shape) {
 					}
 				}
 			}
-			if (!(min[1] <= max[0] && max[1] >= min[0])) { // If projected ranges do not intersect
+			if (!(min[1] < max[0] && max[1] > min[0])) { // If projected ranges do not intersect
 				if (renderDebug) { debug::drawText("Failed at axis " + std::to_string(axisNum), getPosition()); }
-				return false; // Then the shapes cannot intersect
+				return std::make_pair(false,Vector2()); // Then the shapes cannot intersect
+			}
+
+			float overlapDistance = std::abs(min[0] < min[1] ? min[1] - max[0] : min[0] - max[1]);
+			if (overlapDistance < minOverlapDistance) {
+				minOverlapDistance = overlapDistance;
+				Vector2 direction = getPosition() - shape.getPosition();
+				collisionNormal = (direction.dot(axis) < 0) ? -axis : axis;
 			}
 			axisNum++;
 		}
 	}
-	return true; // All the axes intersected, so the shapes do intersect
+	return std::make_pair(true, collisionNormal); // All the axes intersected, so the shapes do intersect
 }
 
 void CollisionShape::render(sf::RenderWindow* window) {
@@ -92,7 +106,7 @@ void CollisionShape::enableDebugRender(bool enable) { renderDebug = enable; }
 
 RectCollisionShape::RectCollisionShape() : CollisionShape() {}
 RectCollisionShape::RectCollisionShape(float left, float top, float width, float height) :
-	CollisionShape({ {left,top}, {left + width,top}, {left+width,top+height}, {left,top+height} }) {}
+	CollisionShape({ {-left,-top}, {-left + width,-top}, {-left+width,-top+height}, {-left,-top+height} }) {}
 RectCollisionShape::RectCollisionShape(float width, float height) : RectCollisionShape(0,0,width,height) {}
 
 std::vector<Vector2> RectCollisionShape::getAxes() const {

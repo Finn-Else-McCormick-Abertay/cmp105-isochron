@@ -3,7 +3,7 @@
 #include "Vector2.h"
 #include <bitset>
 
-constexpr const int METRE_IN_PIXELS = 15;
+constexpr const int METRE_IN_PIXELS = 50;
 const Vector2 DEFAULT_GRAVITY = Vector2(0, 9.8 * METRE_IN_PIXELS);
 
 enum class CollisionLayer { Default = 0, Ground = 1, Enemy = 2, Player = 3, Interactable = 4 };

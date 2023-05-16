@@ -1,10 +1,10 @@
 #pragma once
 
 #include "ObjectInterfaces.h"
-#include "DynamicBody.h"
+#include "PhysicsBody.h"
 #include "SpriteContainer.h"
 
-class Character : public DynamicBody, public IInputListener {
+class Character : public PhysicsBody, public IInputListener {
 public:
 	Character(float mass);
 	Character();

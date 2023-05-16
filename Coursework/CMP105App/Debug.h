@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 
 #include <iostream>
+#include <sstream>
 #include "Vector2.h"
 #include <vector>
 
@@ -13,6 +14,15 @@ namespace debug {
 		std::cout << "[DEBUG] ";
 		(std::cout << ... << args) << std::endl;
 	}
+
+	template <typename...Args>
+	std::string asString(Args&&...args) {
+		std::stringstream stream;
+		(stream << ... << args);
+		return stream.str();
+	}
+
+	
 
 	static struct DebugData {
 		sf::Font debugFont;

@@ -81,7 +81,7 @@
     <ClCompile Include="Collider.cpp">
       <Filter>Source Files\Objects\Physics</Filter>
     </ClCompile>
-    <ClCompile Include="DynamicBody.cpp">
+    <ClCompile Include="PhysicsBody.cpp">
       <Filter>Source Files\Objects\Physics</Filter>
     </ClCompile>
     <ClCompile Include="Debug.cpp">
@@ -134,10 +134,7 @@
     <ClInclude Include="Collider.h">
       <Filter>Header Files\Objects\Physics</Filter>
     </ClInclude>
-    <ClInclude Include="DynamicBody.h">
-      <Filter>Header Files\Objects\Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="StaticBody.h">
+    <ClInclude Include="PhysicsBody.h">
       <Filter>Header Files\Objects\Physics</Filter>
     </ClInclude>
     <ClInclude Include="Debug.h">
