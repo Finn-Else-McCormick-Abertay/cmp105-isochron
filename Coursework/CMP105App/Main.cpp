@@ -4,7 +4,7 @@
 int main() {
 
 	//Create the window
-	sf::RenderWindow window(sf::VideoMode(1200, 675), "ISOCHRON");
+	sf::RenderWindow window(sf::VideoMode(1920, 1080,0), "ISOCHRON", sf::Style::None);
 	//window.setVerticalSyncEnabled(true);
 
 	// Initialise systems
@@ -12,8 +12,11 @@ int main() {
 	global::resourceManager = new ResourceManager();
 	global::input = new Input();
 	global::objectManager = new ObjectManager();
+	global::state = new GameState();
 
 	global::objectManager->setWindow(&window);
+	int overlayScale = 60; sf::View screenView = sf::View(sf::FloatRect(0, 0, 16 * overlayScale, 9 * overlayScale));
+	global::objectManager->setOverlayView(&screenView);
 
 	{ // Game scope (all ticked objects must be defined inside here so they leave the stack before the objectManager is deleted)
 		sf::Clock clock;
@@ -24,16 +27,16 @@ int main() {
 		level.init();
 
 		// Game Loop
-		while (window.isOpen())
-		{
+		while (window.isOpen()) {
 			// Calculate delta time in seconds and restart the clock.
 			deltaTime = clock.restart().asSeconds();
 
-			level.update(deltaTime);
+			// Call update and physicsUpdate functions on all ticked objects
+			if (!global::state->testPauseFlag(PauseFlag::UPDATE)) { global::objectManager->process(deltaTime); }
+			if (!global::state->testPauseFlag(PauseFlag::PHYSICS)) { global::objectManager->physicsProcess(deltaTime); }
 
-			// Call tick functions on all ticked objects
-			global::objectManager->process(deltaTime);
-			global::objectManager->render();
+			// Call render functions on all rendered objects
+			if (!global::state->testPauseFlag(PauseFlag::RENDER)) { global::objectManager->render(); }
 
 			//Process input events for the window
 			global::input->update(&window);
@@ -43,4 +46,5 @@ int main() {
 	delete global::objectManager;
 	delete global::resourceManager;
 	delete global::input;
+	delete global::state;
 }

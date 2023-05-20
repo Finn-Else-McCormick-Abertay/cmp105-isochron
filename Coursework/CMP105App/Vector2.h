@@ -12,7 +12,7 @@ public:
 	template<typename T> Vector2(const sf::Vector2<T>&);
 	Vector2(const Vector2&);
 
-	static const double magnitude(const Vector2&); const double magnitude();
+	static const float magnitude(const Vector2&); const float magnitude();
 	static const Vector2 normalised(const Vector2&); const Vector2 normalised();
 	static const Vector2 rotatedBy(const Vector2&, const double angle); const Vector2 rotatedBy(const double angle);
 
@@ -21,4 +21,4 @@ public:
 	static const double angleTo(const Vector2& firstVector, const Vector2& secondVector); const double angleTo(const Vector2 otherVector);
 };
 
-std::ostream& operator <<(std::ostream& stream, const Vector2& vector);
+std::ostream& operator <<(std::ostream& stream, const Vector2& vector); // Allow Vector2s to be easily printed

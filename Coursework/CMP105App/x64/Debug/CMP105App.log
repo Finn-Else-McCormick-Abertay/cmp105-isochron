@@ -1,10 +1,35 @@
-﻿  PhysicsBody.cpp
-D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Constants.h(7,66): warning C4305: 'argument': truncation from 'double' to 'T'
+﻿  Level.cpp
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Level.h(17,72): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
           with
           [
               T=float
           ]
-D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsBody.cpp(70,27): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
-D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsBody.cpp(74,29): warning C4244: 'initializing': conversion from 'double' to 'float', possible loss of data
-D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\PhysicsBody.cpp(78,38): warning C4305: 'initializing': truncation from 'double' to 'float'
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Level.h(17,55): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+          with
+          [
+              T=float
+          ]
+  Main.cpp
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Level.h(17,72): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+          with
+          [
+              T=float
+          ]
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Level.h(17,55): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+          with
+          [
+              T=float
+          ]
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Main.cpp(18,97): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+          with
+          [
+              T=float
+          ]
+D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\CMP105App\Main.cpp(18,79): warning C4244: 'argument': conversion from 'int' to 'T', possible loss of data
+          with
+          [
+              T=float
+          ]
+  MousePointer.cpp
+  Generating Code...
   CMP105App.vcxproj -> D:\Documents\University\Github\CMP105 Coursework\cmp105_coursework-Finn-Else-McCormick-Abertay\Coursework\x64\Debug\CMP105App.exe

@@ -12,6 +12,10 @@ void ObjectManager::renderRegisterObject(IRenderedObject* object, int renderLaye
 void ObjectManager::renderDeregisterObject(IRenderedObject* object, int renderLayer) { renderOrder[renderLayer].erase(object); }
 
 
+void ObjectManager::overlayRenderRegisterObject(IRenderedObject* object, int renderLayer) { overlayRenderOrder[renderLayer].insert(object); }
+void ObjectManager::overlayRenderDeregisterObject(IRenderedObject* object, int renderLayer) { overlayRenderOrder[renderLayer].erase(object); }
+
+
 void ObjectManager::registerInputListener(IInputListener* listener) { inputListeners.insert(listener); }
 void ObjectManager::deregisterInputListener(IInputListener* listener) { inputListeners.erase(listener); }
 
@@ -34,28 +38,30 @@ void ObjectManager::deregisterCollider(ICollider* collider, LayerFlags layerFlag
 }
 
 
-void ObjectManager::handleInputEvent(sf::Event* event) {
-	for (IInputListener* listener : inputListeners) {
-		listener->handleInputEvent(event);
-	}
-}
-void ObjectManager::process(float deltaTime) {
-	for (ITickedObject* object : tickedObjects) {
-		object->update(deltaTime);
-	}
-	for (IPhysicsObject* object : physicsTickedObjects) { // This is done in a second step so that all forces for this frame have already been set
-		object->physicsUpdate(deltaTime);
-	}
-}
+void ObjectManager::handleRawInputEvent(sf::Event* event) { for (IInputListener* listener : inputListeners) { listener->handleRawInputEvent(event); } }
+void ObjectManager::handleAction(Action action, bool isHeld, float actionDelta) { for (IInputListener* listener : inputListeners) { listener->handleAction(action,isHeld,actionDelta); } }
+
+void ObjectManager::process(float deltaTime) { for (ITickedObject* object : tickedObjects) { object->update(deltaTime); } }
+
+// This is done in a second step so that all forces for this frame have already been set
+void ObjectManager::physicsProcess(float deltaTime) { for (IPhysicsObject* object : physicsTickedObjects) { object->physicsUpdate(deltaTime); } }
+
 void ObjectManager::render() {
 	window->clear(sf::Color::White);
+	// Render scene
+	window->setView(*activeView);
 	for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
+
+	// Render debug elements
 	for (auto it = debugRenderQueue.cbegin(), next_it = it; it != debugRenderQueue.cend(); it = next_it) {
 		++next_it; // This weird loop structure is necessary to allow us to erase from the map while looping through it
-		sf::Drawable* drawable = it->first;
-		window->draw(*drawable); debugRenderQueue[drawable]--;
+		sf::Drawable* drawable = it->first; window->draw(*drawable); debugRenderQueue[drawable]--;
 		if (debugRenderQueue[drawable] <= 0) { debugRenderQueue.erase(drawable); delete drawable; }
 	}
+
+	// Render UI on top
+	window->setView(*overlayView);
+	for (auto& map : overlayRenderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
 	window->display();
 }
 
@@ -64,9 +70,11 @@ std::unordered_set<ICollider*> ObjectManager::getCollidersInLayer(CollisionLayer
 
 void ObjectManager::addDebugDraw(sf::Drawable* drawable, unsigned int frames) { debugRenderQueue.insert_or_assign(drawable, frames); }
 
+sf::RenderWindow& ObjectManager::getWindow() { return *window; }
 void ObjectManager::setWindow(sf::RenderWindow* newWindow) { window = newWindow; }
 
-void ObjectManager::setActiveCamera(sf::View* view) {
-	if (view == nullptr) { window->setView(window->getDefaultView()); }
-	else { window->setView(*view); }
-}
+sf::View& ObjectManager::getActiveView() { return *activeView; }
+sf::View& ObjectManager::getOverlayView() { return *overlayView; }
+
+void ObjectManager::setActiveView(sf::View* view) { if (view != nullptr) { activeView = view; } }
+void ObjectManager::setOverlayView(sf::View* view) { if (view != nullptr) { overlayView = view; } }

@@ -2,53 +2,47 @@
 
 #include "Global.h"
 
-#include <SFML/Graphics.hpp>
-#include <map>
-#include "Vector2.h"
 #include "ObjectManager.h"
+#include "GameState.h"
+
+#include <SFML/Graphics.hpp>
+#include <set>
+#include <unordered_map>
+
+#include "Actions.h"
 
 class ObjectManager;
+class GameState;
 
 class Input {
+	int activeJoystick = -1;
+
+	std::unordered_map<sf::Keyboard::Key, Action> keyBindings;
+	std::unordered_map<sf::Joystick::Axis, Action> controllerAxisBindings;
+	std::unordered_map<int, Action> controllerButtonBindings;
+	std::unordered_map<sf::Mouse::Button, Action> mouseButtonBindings;
+	std::unordered_map<sf::Mouse::Wheel, Action> mouseWheelBindings;
+
+	std::unordered_map<Action, Binding> mapping;
+
+	std::set<sf::Keyboard::Key> heldKeys;
+	std::set<sf::Mouse::Button> heldMouseButtons;
+	std::set<int> heldControllerButtons;
+
 public:
 	Input();
 
-	enum class Action { LEFT, RIGHT, UP, DOWN, SELECT, JUMP };
-
-private:
-	enum class ButtonState { NOT_PRESSED, HELD, JUST_PRESSED, JUST_RELEASED, NULL_STATE };
-
-	struct Mouse {
-		int x, y; int lastX, lastY;
-		ButtonState left, middle, right;
-	} mouse;
-
-	ButtonState keys[256]{ ButtonState::NOT_PRESSED };
-
-	// This is set up this way to allow for control rebinding
-	struct LogicalAction {
-		sf::Keyboard::Key key; bool usesKey = false;
-		sf::Mouse::Button mouseButton; bool usesMouseButton = false;
-	};
-
-	std::map<Action, LogicalAction> actionMap;
-
-	void setAction(Action action, sf::Keyboard::Key key);
-	void setAction(Action action, sf::Mouse::Button mouseButton);
-
-	void setKeyState(sf::Keyboard::Key key, bool state);
-	void setMouseState(sf::Mouse::Button, bool state);
-
-	void setMousePosition(int x, int y);
-
-	ButtonState getActionState(Action action);
-
-public:
 	void update(sf::RenderWindow* window);
 
-	Vector2 getMousePos();
+	void bind(sf::Keyboard::Key bind, Action action);
+	void bind(sf::Joystick::Axis bind, Action action);
+	void bind(int bind, Action action);
+	void bind(sf::Mouse::Button bind, Action action);
+	void bind(sf::Mouse::Wheel bind, Action action);
 
-	bool isActionJustPressed(Action action);
-	bool isActionJustReleased(Action action);
-	bool isActionDown(Action action);
+	void unbind(sf::Keyboard::Key bind);
+	void unbind(sf::Joystick::Axis bind);
+	void unbind(int bind);
+	void unbind(sf::Mouse::Button bind);
+	void unbind(sf::Mouse::Wheel bind);
 };

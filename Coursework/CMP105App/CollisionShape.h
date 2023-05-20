@@ -4,6 +4,7 @@
 #include "ObjectInterfaces.h"
 
 #include <utility>
+#include "Util.h"
 
 #include "Debug.h"
 
@@ -38,6 +39,7 @@ public:
 	RectCollisionShape();
 	RectCollisionShape(float left, float top, float width, float height);
 	RectCollisionShape(float width, float height);
+	RectCollisionShape(sf::FloatRect rect);
 
 	std::vector<Vector2> getAxes() const;
 };

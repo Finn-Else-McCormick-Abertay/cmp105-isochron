@@ -4,3 +4,4 @@
 ResourceManager* global::resourceManager;
 Input* global::input;
 ObjectManager* global::objectManager;
+GameState* global::state;

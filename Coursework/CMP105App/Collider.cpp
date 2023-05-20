@@ -6,19 +6,21 @@ Collider::Collider(LayerFlags layer, LayerFlags mask) : Collider() {
 	replaceMaskFlags(mask);
 }
 
-// -- TODO -- possibly add basic sweep & prune to this if the intersection is too costly with many bodies?
+// -- TODO -- possibly add basic sweep & prune to this if the intersection gets too costly with many bodies?
 void Collider::update(float delta) {
 	thisFrameCollisions.clear();
 	for (int i = 0; i < maskFlags.size(); i++) {
-		if (maskFlags.test(i)) {
-			auto colliders = global::objectManager->getCollidersInLayer((CollisionLayer)i);
-			for (ICollider* ptr : colliders) {
+		if (maskFlags.test(i)) { // If masking layer
+			for (ICollider* ptr : global::objectManager->getCollidersInLayer((CollisionLayer)i)) { // For each collider in layer
 				Collider* collider = (Collider*)ptr;
-				for (CollisionShape* shape : shapes) { for (CollisionShape* colliderShape : collider->getShapes()) {
+				if (collider == this) { continue; } // Don't collide with self, obviously
+
+				for (CollisionShape* shape : shapes) { for (CollisionShape* colliderShape : collider->getShapes()) { // For each shape in self and collider
 					std::pair<bool, Vector2> pair = shape->intersects(*colliderShape);
-					if (pair.first) {
-						//onCollide(collider, (CollisionLayer)i, pair.second);
-						thisFrameCollisions.emplace(collider, pair.second);
+					bool collided = pair.first; Vector2 normal = pair.second;
+					if (collided) {
+						thisFrameCollisions.emplace(collider, normal);
+						onCollide(collider, (CollisionLayer)i, normal);
 					}
 				}}
 			}
@@ -26,14 +28,12 @@ void Collider::update(float delta) {
 	}
 }
 
-/*
 void Collider::onCollide(Collider* collider, CollisionLayer layer, Vector2& normal) {
 	if (renderDebug) {
-		debug::drawText("Colliding with " + layerStrings[(int)layer], getPosition() + Vector2(0, -18), 13, sf::Color::Red);
-		debug::drawLine(getPosition(), getPosition() + normal);
+		//debug::drawText("Colliding with " + layerStrings[(int)layer], getPosition() + Vector2(0, -18), 10, sf::Color::Red);
+		//debug::drawLine(getPosition(), getPosition() + normal);
 	}
 }
-*/
 
 
 std::unordered_set<CollisionShape*> Collider::getShapes() const { return shapes; }
@@ -46,14 +46,10 @@ void Collider::setMaskLayer(CollisionLayer layer) { maskFlags.set((int)layer); }
 void Collider::clearMaskLayer(CollisionLayer layer) { maskFlags.reset((int)layer); }
 void Collider::replaceMaskFlags(LayerFlags newFlags) { maskFlags = newFlags; }
 
-void Collider::addChild(CollisionShape* child) {
-	TreeNode::addChild(child);
-	shapes.insert(child);
-}
-void Collider::removeChild(CollisionShape* child) {
-	TreeNode::removeChild(child);
-	shapes.erase(child);
-}
+void Collider::addChild(CollisionShape* child) { TreeNode::addChild(child); shapes.insert(child); }
+void Collider::addChild(TreeNode* child) { TreeNode::addChild(child); }
+void Collider::removeChild(CollisionShape* child) { TreeNode::removeChild(child); shapes.erase(child); }
+void Collider::removeChild(TreeNode* child) { TreeNode::removeChild(child); }
 
 void Collider::enableDebugRender(bool enable, bool full) {
 	renderDebug = enable;

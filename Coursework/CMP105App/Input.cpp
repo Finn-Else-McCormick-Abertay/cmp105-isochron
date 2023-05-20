@@ -1,111 +1,89 @@
 #include "Input.h"
 
-
 Input::Input() {
-	setAction(Action::LEFT,sf::Keyboard::A);
-	setAction(Action::RIGHT, sf::Keyboard::D);
-	setAction(Action::UP, sf::Keyboard::W);
-	setAction(Action::DOWN, sf::Keyboard::S);
-	setAction(Action::JUMP, sf::Keyboard::Space);
-	setAction(Action::SELECT, sf::Keyboard::Enter);
+	// Add default bindings
+	bind(sf::Keyboard::Key::Up, Action::UI_UP);
+	bind(sf::Keyboard::Key::Down, Action::UI_DOWN);
+	bind(sf::Keyboard::Key::Left, Action::UI_LEFT);
+	bind(sf::Keyboard::Key::Right, Action::UI_RIGHT);
+	bind(sf::Keyboard::Key::Enter, Action::UI_ENTER);
+	bind(sf::Keyboard::Key::Escape, Action::UI_ESCAPE);
+
+	bind(sf::Keyboard::Key::A, Action::RUN_LEFT);
+	bind(sf::Keyboard::Key::D, Action::RUN_RIGHT);
+	bind(sf::Keyboard::Key::S, Action::SLIDE);
+	bind(sf::Keyboard::Key::Space, Action::JUMP);
 }
 
 void Input::update(sf::RenderWindow* window)
 {
+	for (auto& pair : mapping) {
+		Action action = pair.first; Binding& binding = pair.second;
+		if (binding.hasKey && sf::Keyboard::isKeyPressed(binding.key)) {
+			global::objectManager->handleAction(action, heldKeys.contains(binding.key));
+		}
+		if (binding.hasMouseButton && sf::Mouse::isButtonPressed(binding.mouseButton)) {
+			global::objectManager->handleAction(action, heldMouseButtons.contains(binding.mouseButton));
+		}
+		if (activeJoystick >= 0 && binding.hasControllerButton && sf::Joystick::isButtonPressed(activeJoystick, binding.controllerButton)) {
+			global::objectManager->handleAction(action, heldControllerButtons.contains(binding.controllerButton));
+		}
+	}
+
 	sf::Event event;
 	while (window->pollEvent(event))
 	{
 		switch (event.type) {
+		case sf::Event::KeyPressed:		heldKeys.insert(event.key.code);	break;
+		case sf::Event::KeyReleased:	heldKeys.erase(event.key.code);		break;
+
+		case sf::Event::MouseButtonPressed:		heldMouseButtons.insert(event.mouseButton.button);	break;
+		case sf::Event::MouseButtonReleased:	heldMouseButtons.erase(event.mouseButton.button);	break;
+		case sf::Event::MouseWheelScrolled:
+		{
+			sf::Mouse::Wheel wheel = event.mouseWheelScroll.wheel;
+			if (mouseWheelBindings.contains(wheel)) {
+				Action action = mouseWheelBindings[wheel];
+				global::objectManager->handleAction(action, false, event.mouseWheelScroll.delta);
+			}
+		} break; // The weird extra brackets are to make wheel leave scope correctly
+
+		case sf::Event::JoystickButtonPressed:	heldControllerButtons.insert(event.joystickButton.button);	break;
+		case sf::Event::JoystickButtonReleased:	heldControllerButtons.erase(event.joystickButton.button);	break;
+		case sf::Event::JoystickMoved:
+			// -- TODO --
+			break;
+		case sf::Event::JoystickConnected:
+			activeJoystick = event.joystickConnect.joystickId;
+			break;
+		case sf::Event::JoystickDisconnected:
+			activeJoystick = -1;
+			break;
+
+		case sf::Event::LostFocus:
+			global::state->pauseAll();
+			window->setMouseCursorVisible(true);
+			break;
+		case sf::Event::GainedFocus:
+			global::state->unpauseAll();
+			break;
 		case sf::Event::Closed:
-			window->close(); break;
-		case sf::Event::Resized:
-			window->setView(sf::View(sf::FloatRect(0.f, 0.f, (float)event.size.width, (float)event.size.height))); break;
-		case sf::Event::KeyPressed:
-			setKeyState(event.key.code, true); break;
-		case sf::Event::KeyReleased:
-			setKeyState(event.key.code, false); break;
-		case sf::Event::MouseMoved:
-			setMousePosition(event.mouseMove.x, event.mouseMove.y); break;
-		case sf::Event::MouseButtonPressed:
-			setMouseState(event.mouseButton.button, true); break;
-		case sf::Event::MouseButtonReleased:
-			setMouseState(event.mouseButton.button, false); break;
+			window->close();
+			break;
 		}
-		global::objectManager->handleInputEvent(&event); // Handle input for all game objects
-	}
-	// Progress states
-	for (ButtonState& key : keys) {
-		if (key == ButtonState::JUST_PRESSED) { key = ButtonState::HELD; }
-		else if (key == ButtonState::JUST_RELEASED) { key = ButtonState::NOT_PRESSED; }
-	}
-	if (mouse.left == ButtonState::JUST_PRESSED) { mouse.left = ButtonState::HELD; }
-	else if (mouse.left == ButtonState::JUST_RELEASED) { mouse.left = ButtonState::NOT_PRESSED; }
-	if (mouse.middle == ButtonState::JUST_PRESSED) { mouse.middle = ButtonState::HELD; }
-	else if (mouse.middle == ButtonState::JUST_RELEASED) { mouse.middle = ButtonState::NOT_PRESSED; }
-	if (mouse.right == ButtonState::JUST_PRESSED) { mouse.right = ButtonState::HELD; }
-	else if (mouse.right == ButtonState::JUST_RELEASED) { mouse.right = ButtonState::NOT_PRESSED; }
-}
-
-// SETTERS
-
-void Input::setAction(Action action, sf::Keyboard::Key key) {
-	actionMap[action].usesKey = true;
-	actionMap[action].key = key;
-}
-
-void Input::setAction(Action action, sf::Mouse::Button mouseButton) {
-	actionMap[action].usesMouseButton = true;
-	actionMap[action].mouseButton = mouseButton;
-}
-
-
-void Input::setKeyState(sf::Keyboard::Key key, bool state) {
-	keys[key] = state ? ButtonState::JUST_PRESSED : ButtonState::JUST_RELEASED;
-}
-
-void Input::setMouseState(sf::Mouse::Button button, bool state) {
-	ButtonState buttonState = state ? ButtonState::JUST_PRESSED : ButtonState::JUST_RELEASED;
-	switch (button) {
-	case sf::Mouse::Button::Left:
-		mouse.left = buttonState; break;
-	case sf::Mouse::Button::Middle:
-		mouse.middle = buttonState; break;
-	case sf::Mouse::Button::Right:
-		mouse.right = buttonState; break;
+		global::objectManager->handleRawInputEvent(&event); // Handle raw input for all listeners
 	}
 }
 
-void Input::setMousePosition(int x, int y) {
-	mouse.lastX = mouse.x; mouse.lastY = mouse.y;
-	mouse.x = x; mouse.y = y;
-}
 
-// GETTERS
+void Input::bind(sf::Keyboard::Key bind, Action action) { keyBindings[bind] = action; mapping[action].key = bind; mapping[action].hasKey = true; }
+void Input::bind(sf::Joystick::Axis bind, Action action) { controllerAxisBindings[bind] = action; mapping[action].controllerAxis = bind; mapping[action].hasControllerAxis = true; }
+void Input::bind(int bind, Action action) { controllerButtonBindings[bind] = action; mapping[action].controllerButton = bind; mapping[action].hasControllerButton = true; }
+void Input::bind(sf::Mouse::Button bind, Action action) { mouseButtonBindings[bind] = action; mapping[action].mouseButton = bind; mapping[action].hasMouseButton = true; }
+void Input::bind(sf::Mouse::Wheel bind, Action action) { mouseWheelBindings[bind] = action; mapping[action].mouseWheel = bind; mapping[action].hasMouseWheel = true; }
 
-Input::ButtonState Input::getActionState(Action action) {
-	LogicalAction logicalAction = actionMap[action];
-	
-	if (logicalAction.usesKey) { return keys[logicalAction.key]; }
-	if (logicalAction.usesMouseButton) {
-		if (logicalAction.mouseButton == sf::Mouse::Left) { return mouse.left; }
-		if (logicalAction.mouseButton == sf::Mouse::Middle) { return mouse.middle; }
-		if (logicalAction.mouseButton == sf::Mouse::Right) { return mouse.right; }
-	}
-	return ButtonState::NULL_STATE;
-}
-
-
-Vector2 Input::getMousePos() { return Vector2(mouse.x, mouse.y); }
-
-bool Input::isActionJustPressed(Action action) {
-	ButtonState state = getActionState(action);
-	return state == ButtonState::JUST_PRESSED;
-}
-bool Input::isActionJustReleased(Action action) {
-	ButtonState state = getActionState(action);
-	return state == ButtonState::JUST_RELEASED;
-}
-bool Input::isActionDown(Action action) {
-	ButtonState state = getActionState(action);
-	return state == ButtonState::JUST_PRESSED || state == ButtonState::HELD;
-}
+void Input::unbind(sf::Keyboard::Key bind) { mapping[keyBindings[bind]].hasKey = false; keyBindings.erase(bind); }
+void Input::unbind(sf::Joystick::Axis bind) { mapping[controllerAxisBindings[bind]].hasControllerAxis = false; controllerAxisBindings.erase(bind); }
+void Input::unbind(int bind) { mapping[controllerButtonBindings[bind]].hasControllerButton = false; controllerButtonBindings.erase(bind); }
+void Input::unbind(sf::Mouse::Button bind) { mapping[mouseButtonBindings[bind]].hasMouseButton = false; mouseButtonBindings.erase(bind); }
+void Input::unbind(sf::Mouse::Wheel bind) { mapping[mouseWheelBindings[bind]].hasMouseWheel = false; mouseWheelBindings.erase(bind); }

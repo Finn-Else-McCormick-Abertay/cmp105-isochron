@@ -53,7 +53,7 @@ std::pair<bool, Vector2> CollisionShape::intersects(const CollisionShape& shape)
 				Vector2 offsetVector = axis.normalised() * 15.0f;
 				Vector2 originPoint = (i == 0 ? getPosition() : shape.getPosition());
 				debug::drawLine(originPoint + offsetVector, originPoint + offsetVector + axis, 10, axisColour);
-				debug::drawText(std::to_string(axisNum),originPoint + offsetVector + axis, 15, axisColour);
+				debug::drawText(to_string(axisNum),originPoint + offsetVector + axis, 15, axisColour);
 			}
 			float min[2] = {INFINITY, INFINITY}; float max[2] = {-INFINITY, -INFINITY};
 			for (int j = 0; j < 2; j++) {
@@ -71,12 +71,12 @@ std::pair<bool, Vector2> CollisionShape::intersects(const CollisionShape& shape)
 						debug::drawPoint(projection, 5, pointColour);
 						Vector2 productOffset;
 						if (dotProduct < 0) { productOffset.x = 70; }
-						debug::drawText(std::to_string((int)dotProduct) + "|" + std::to_string(i) + "," + std::to_string(j), projection + productOffset, 15, pointColour);
+						debug::drawText(to_string((int)dotProduct, "|", i, ",", j), projection + productOffset, 15, pointColour);
 					}
 				}
 			}
 			if (!(min[1] < max[0] && max[1] > min[0])) { // If projected ranges do not intersect
-				if (renderDebug) { debug::drawText("Failed at axis " + std::to_string(axisNum), getPosition()); }
+				if (renderDebug) { debug::drawText(to_string("Failed at axis ", axisNum), getPosition()); }
 				return std::make_pair(false,Vector2()); // Then the shapes cannot intersect
 			}
 
@@ -106,8 +106,12 @@ void CollisionShape::enableDebugRender(bool enable) { renderDebug = enable; }
 
 RectCollisionShape::RectCollisionShape() : CollisionShape() {}
 RectCollisionShape::RectCollisionShape(float left, float top, float width, float height) :
-	CollisionShape({ {-left,-top}, {-left + width,-top}, {-left+width,-top+height}, {-left,-top+height} }) {}
+	CollisionShape({ {-left,-top}, {-left + width,-top}, {-left + width,-top + height}, {-left,-top + height} }) {
+	setOrigin({-left + width/2,-top + height/2});
+}
 RectCollisionShape::RectCollisionShape(float width, float height) : RectCollisionShape(0,0,width,height) {}
+
+RectCollisionShape::RectCollisionShape(sf::FloatRect rect) : RectCollisionShape(rect.left,rect.top,rect.width,rect.height) {}
 
 std::vector<Vector2> RectCollisionShape::getAxes() const {
 	std::vector<Vector2> axes = CollisionShape::getAxes(); // (The performance gain comes from using the axes, not getting them, so this is fine)

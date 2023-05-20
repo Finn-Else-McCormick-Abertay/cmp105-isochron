@@ -1,24 +1,17 @@
 #include "Level.h"
 
 void Level::init() {
-	playerShape.setOrigin(40, 40);
 
-	//mouse.addChild(&square); square.setPosition(0,0);
-	dynamicBody.addChild(&playerShape);
-	staticBody.addChild(&groundShape);
-
-	dynamicBody.setCollisionLayer(CollisionLayer::Player);
-	dynamicBody.setMaskLayer(CollisionLayer::Ground);
-	staticBody.setCollisionLayer(CollisionLayer::Ground);
-
-	dynamicBody.setPosition(400, 50);
-	staticBody.setPosition(0,500);
-
+	dynamicBody.addChild(&playerShape); dynamicBody.addChild(&camera); dynamicBody.addChild(&sprite);
+	dynamicBody.setPosition(50, 0);
+	camera.setActive();
+	dynamicBody.setCollisionLayer(CollisionLayer::Player); dynamicBody.setMaskLayer(CollisionLayer::Ground);
 	dynamicBody.enableDebugRender(true);
-	staticBody.enableDebugRender(true);
 
-	dynamicBody.applyForce(Vector2(10 * METRE_IN_PIXELS,400 * METRE_IN_PIXELS));
-}
+	dynamicBody.applyForce(Vector2(10 * METRE_IN_PIXELS, 400 * METRE_IN_PIXELS));
 
-void Level::update(float deltaTime) {
+	groundBody.addChild(&groundShape); wallBody.addChild(&wallShape); wallBody2.addChild(&wallShape2);
+	groundBody.setPosition(0, 200); wallBody.setPosition(-400, 100); wallBody2.setPosition(400, 100);
+	groundBody.setCollisionLayer(CollisionLayer::Ground); wallBody.setCollisionLayer(CollisionLayer::Ground); wallBody2.setCollisionLayer(CollisionLayer::Ground);
+	groundBody.enableDebugRender(true); wallBody.enableDebugRender(true); wallBody2.enableDebugRender(true);
 }

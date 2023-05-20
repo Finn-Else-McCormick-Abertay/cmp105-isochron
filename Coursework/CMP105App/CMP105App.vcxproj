@@ -159,10 +159,11 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="Character.cpp" />
+    <ClCompile Include="Player.cpp" />
     <ClCompile Include="Collider.cpp" />
     <ClCompile Include="CollisionShape.cpp" />
     <ClCompile Include="Debug.cpp" />
+    <ClCompile Include="GameState.cpp" />
     <ClCompile Include="TreeNode.cpp" />
     <ClCompile Include="Global.cpp" />
     <ClCompile Include="Input.cpp" />
@@ -177,11 +178,14 @@
     <ClCompile Include="Vector2.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Actions.h" />
+    <ClInclude Include="Button.h" />
     <ClInclude Include="Camera.h" />
-    <ClInclude Include="Character.h" />
+    <ClInclude Include="Player.h" />
     <ClInclude Include="Collider.h" />
     <ClInclude Include="CollisionShape.h" />
     <ClInclude Include="Debug.h" />
+    <ClInclude Include="GameState.h" />
     <ClInclude Include="TreeNode.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="Input.h" />
@@ -193,6 +197,7 @@
     <ClInclude Include="PhysicsBody.h" />
     <ClInclude Include="ResourceManager.h" />
     <ClInclude Include="SpriteContainer.h" />
+    <ClInclude Include="Util.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

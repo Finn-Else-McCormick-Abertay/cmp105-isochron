@@ -10,19 +10,23 @@
 class SpriteContainer : public TreeNode, public IRenderedObject {
 	sf::Sprite sprite;
 
-	float tileWidth, tileHeight;
+	int tileWidth, tileHeight;
 	int tileX, tileY;
 	bool visible;
 
+	void repinChildren();
+
 public:
 
-	SpriteContainer(int renderLayer, std::string textureIdentifier, float tileWidth, float tileHeight, int tileX, int tileY);
-	SpriteContainer(int renderLayer, std::string textureIdentifier, float tileWidth, float tileHeight);
+	SpriteContainer(int renderLayer, std::string textureIdentifier, int tileWidth, int tileHeight, int tileX, int tileY);
+	SpriteContainer(int renderLayer, std::string textureIdentifier, int tileWidth, int tileHeight);
 	SpriteContainer(int renderLayer, std::string textureIdentifier);
 	SpriteContainer();
 
+	sf::FloatRect getBounds() const;
+
 	void setTexture(std::string textureIdentifier);
-	void setTileDimensions(float tileWidth, float tileHeight);
+	void setTileDimensions(int tileWidth, int tileHeight);
 	void setTileDimensions(const Vector2& dimensions);
 	void setTilePosition(int tileX, int tileY);
 	void setTilePosition(const Vector2& tilePos);

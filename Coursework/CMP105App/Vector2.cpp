@@ -3,8 +3,8 @@
 template<typename T> Vector2::Vector2(const sf::Vector2<T>& other) { x = (float)other.x; y = (float)other.y; }
 Vector2::Vector2(const Vector2& other) { x = other.x; y = other.y; }
 
-const double Vector2::magnitude(const Vector2& vector) { return sqrt(pow(vector.x, 2) + pow(vector.y, 2)); }
-const double Vector2::magnitude() { return Vector2::magnitude(*this); }
+const float Vector2::magnitude(const Vector2& vector) { return (float)sqrt(pow(vector.x, 2) + pow(vector.y, 2)); }
+const float Vector2::magnitude() { return Vector2::magnitude(*this); }
 
 const Vector2 Vector2::normalised(const Vector2& vector) {
 	double mag = Vector2::magnitude(vector); Vector2 normalised = Vector2(vector);
@@ -15,7 +15,8 @@ const Vector2 Vector2::normalised() { return Vector2::normalised(*this); }
 
 const Vector2 Vector2::rotatedBy(const Vector2& vector, const double angle) {
 	double angleRadians = (angle * M_PI) / 180; // C++ uses radians and SFML uses degrees
-	return Vector2(vector.x * cos(angleRadians), vector.x * sin(angleRadians)) + Vector2(vector.y * -sin(angleRadians), vector.y * cos(angleRadians));
+	float cosine = (float)cos(angleRadians), sine = (float)sin(angleRadians);
+	return Vector2( vector.x * cosine + vector.y * -sine, vector.x * sine + vector.y * cosine ) + Vector2(); // I have no idea why I need to add another vector here but it won't compile unless I do
 }
 const Vector2 Vector2::rotatedBy(const double angle) { return Vector2::rotatedBy(*this, angle); }
 

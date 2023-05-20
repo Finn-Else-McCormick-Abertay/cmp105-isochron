@@ -2,6 +2,7 @@
 
 #include "Global.h"
 #include "Constants.h"
+#include "Actions.h"
 
 #include <bitset>
 
@@ -30,9 +31,9 @@ public:
 
 // Hook to rendering. Will be rendered every frame
 class IRenderedObject {
-	int renderLayer;
+	int renderLayer; bool overlay;
 public:
-	IRenderedObject(int renderLayer);
+	IRenderedObject(int renderLayer, bool overlay = false);
 	IRenderedObject();
 	~IRenderedObject();
 
@@ -40,6 +41,9 @@ public:
 
 	int getRenderLayer() const;
 	void setRenderLayer(int renderLayer);
+
+	bool isOverlay() const;
+	void setOverlay(bool isOverlay);
 };
 
 // Hook to input. handleInputEvent will be called for every input event the window recieves
@@ -48,7 +52,8 @@ public:
 	IInputListener();
 	~IInputListener();
 
-	virtual void handleInputEvent(sf::Event* event) = 0;
+	virtual void handleRawInputEvent(sf::Event* event);
+	virtual void handleAction(Action action, bool isHeld, float actionDelta = 0);
 };
 
 // Register as collider to be found by collision checks

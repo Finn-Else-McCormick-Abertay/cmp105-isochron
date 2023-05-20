@@ -1,9 +1,5 @@
 #include "Debug.h"
 
-debug::DebugData::DebugData() {
-	debugFont.loadFromFile("font/arial.ttf");
-}
-
 namespace debug {
 	void drawPolygon(sf::VertexArray array, sf::Color color, unsigned int frames) {
 		sf::VertexArray* newArray = new sf::VertexArray(array);
@@ -44,7 +40,7 @@ namespace debug {
 		sf::Text* text = new sf::Text;
 		text->setString(string);
 		text->setFillColor(color);
-		text->setFont(debugData.debugFont);
+		text->setFont(*global::resourceManager->getFont("arial"));
 		text->setCharacterSize(size);
 		text->setPosition(position);
 

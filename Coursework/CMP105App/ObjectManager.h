@@ -1,6 +1,9 @@
 #pragma once
 
+#include "Global.h"
+
 #include "Constants.h"
+#include "Actions.h"
 #include "ObjectInterfaces.h"
 
 #include <SFML/Graphics/RenderWindow.hpp>
@@ -29,11 +32,14 @@ class ObjectManager {
 	// Arrays of sets, giving a seperate set for each layer
 
 	std::unordered_set<IRenderedObject*> renderOrder[MAX_RENDER_LAYER+1];
+	std::unordered_set<IRenderedObject*> overlayRenderOrder[MAX_RENDER_LAYER + 1];
 	std::unordered_set<ICollider*> collisionLayers[MAX_COLLISION_LAYER+1];
 
 	// Objects to be rendered at the end of the frame, for debug purposes
 
 	std::unordered_map<sf::Drawable*,int> debugRenderQueue;
+
+	sf::View* activeView; sf::View* overlayView;
 
 public:
 	void tickRegisterObject(ITickedObject* object);
@@ -45,6 +51,9 @@ public:
 	void renderRegisterObject(IRenderedObject* object, int renderLayer);
 	void renderDeregisterObject(IRenderedObject* object, int renderLayer);
 
+	void overlayRenderRegisterObject(IRenderedObject* object, int renderLayer);
+	void overlayRenderDeregisterObject(IRenderedObject* object, int renderLayer);
+
 	void registerInputListener(IInputListener* listener);
 	void deregisterInputListener(IInputListener* listener);
 
@@ -54,11 +63,15 @@ public:
 	void deregisterCollider(ICollider* collider, LayerFlags layerFlags);
 
 
-	// Calls handleInputEvent on all ticked objects
-	void handleInputEvent(sf::Event* event);
+	// Calls handleRawInputEvent on all input listeners
+	void handleRawInputEvent(sf::Event* event);
+	// Calls handleAction on all input listeners
+	void handleAction(Action action, bool isHeld, float actionDelta = 0);
 
 	// Calls update on all ticked objects
 	void process(float deltaTime);
+	// Calls physicsUpdate on all physics ticked objects
+	void physicsProcess(float deltaTime);
 
 	// Calls render on all ticked objects
 	void render();
@@ -71,8 +84,13 @@ public:
 	// The drawable will be deleted when it stops rendering, so only pass in objects on heap 
 	void addDebugDraw(sf::Drawable*, unsigned int frames = 1);
 
+	sf::RenderWindow& getWindow();
 	void setWindow(sf::RenderWindow*);
 
-	void setActiveCamera(sf::View* = nullptr);
+	sf::View& getActiveView();
+	sf::View& getOverlayView();
+
+	void setActiveView(sf::View* = nullptr);
+	void setOverlayView(sf::View* = nullptr);
 };
 

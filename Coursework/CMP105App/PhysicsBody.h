@@ -17,6 +17,9 @@ protected:
 	bool physicsPaused;
 	bool useGravity;
 
+	bool shouldMaintainFullMomentum = false;
+	float momentumTransferThreshold = 200;
+
 	Vector2 gravityVector;
 
 	// Mass in kg
@@ -24,21 +27,26 @@ protected:
 	// Inertia tensor (moment of inertia) in kg/m^2
 	//float inertiaTensor; float inverseInertiaTensor;
 
-	// Elasticity (coefficient of restitution)
+	// Elasticity (coefficient of restitution) ranging from 0 to 1
 	float elasticity;
+	// Roughness ranging from 0 to 1
+	float roughness;
 
 	// Linear velocity in pixels per second
 	Vector2 velocity;
 	// Angular velocity in pixels per second
 	//double angularVelocity;
 
-	std::vector<std::pair<Vector2, Vector2>> thisFrameForces;
+	struct Force { Vector2 vector; Vector2 point; };
+	std::vector<Force> thisFrameForces;
 
-	Vector2 calculateResultant(std::vector<std::pair<Vector2, Vector2>> forces) const; // Seperated into its own function because it's needed twice in physicsUpdate
+	std::vector<Vector2> groundedVectors;
+
+	Vector2 calculateResultant(std::vector<Force> forces) const; // Seperated into its own function because it's needed twice in physicsUpdate
 
 public:
-	PhysicsBody(float mass, float elasticity, bool useGravity);
-	PhysicsBody(float mass, float elasticity);
+	PhysicsBody(float mass, float elasticity, float roughness, bool useGravity);
+	PhysicsBody(float mass, float elasticity, float roughness);
 	PhysicsBody(float mass);
 	PhysicsBody(bool useGravity);
 	PhysicsBody();
@@ -48,12 +56,11 @@ public:
 
 	void physicsUpdate(float delta);
 
-	//void onCollide(Collider* collider, CollisionLayer layer, Vector2& normal) override;
-
-	float getMass(); float getInverseMass();
-	float getElasticity();
+	float getMass() const; float getInverseMass() const;
+	float getElasticity() const;
+	float getRoughness() const;
 	Vector2 getVelocity() const;
-	//float getAngularVelocity();
+	//float getAngularVelocity() const;
 
 	void setMass(float newMass);
 	//void setAngularMass(float newAngularMass);

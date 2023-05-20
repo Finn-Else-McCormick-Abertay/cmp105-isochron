@@ -5,10 +5,13 @@
 #include "TreeNode.h"
 #include "SFML/Graphics.hpp"
 
-class Camera : public TreeNode, /*public ITickedObject,*/ public sf::View {
+class Camera : public TreeNode {
+	sf::View view;
+
+	void repinChildren();
+
 public:
-	Camera(bool active);
-	Camera();
+	Camera(sf::View view);
 
 	void setActive();
 };

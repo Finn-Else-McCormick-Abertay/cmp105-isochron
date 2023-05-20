@@ -18,9 +18,10 @@ IPhysicsObject::~IPhysicsObject() {
 
 
 
-IRenderedObject::IRenderedObject(int renderLayer) {
-	this->renderLayer = std::clamp(renderLayer,0,MAX_RENDER_LAYER);
-	global::objectManager->renderRegisterObject(this, this->renderLayer);
+IRenderedObject::IRenderedObject(int renderLayer, bool overlay) {
+	this->renderLayer = std::clamp(renderLayer, 0, MAX_RENDER_LAYER); this->overlay = overlay;
+	if (overlay) { global::objectManager->overlayRenderRegisterObject(this, this->renderLayer); }
+	else { global::objectManager->renderRegisterObject(this, this->renderLayer); }
 }
 IRenderedObject::IRenderedObject() : IRenderedObject(0) { }
 
@@ -35,6 +36,15 @@ void IRenderedObject::setRenderLayer(int newRenderLayer) {
 	global::objectManager->renderRegisterObject(this, renderLayer);
 }
 
+bool IRenderedObject::isOverlay() const { return overlay; }
+void IRenderedObject::setOverlay(bool newOverlay) {
+	if (overlay) { global::objectManager->overlayRenderDeregisterObject(this, renderLayer); }
+	else { global::objectManager->renderDeregisterObject(this, renderLayer); }
+	overlay = newOverlay;
+	if (overlay) { global::objectManager->overlayRenderRegisterObject(this, renderLayer); }
+	else { global::objectManager->renderRegisterObject(this, renderLayer); }
+}
+
 
 
 IInputListener::IInputListener() {
@@ -43,7 +53,10 @@ IInputListener::IInputListener() {
 IInputListener::~IInputListener() {
 	global::objectManager->deregisterInputListener(this);
 }
-
+void IInputListener::handleRawInputEvent(sf::Event* event) {}
+void IInputListener::handleAction(Action action, bool isHeld, float actionDelta) {}
+// Default empty forms so they don't need to be overriden
+// (since not all listeners use both)
 
 
 

@@ -3,7 +3,7 @@
 #include "Input.h"
 #include "ObjectManager.h"
 #include "ResourceManager.h"
-//#include "Framework/GameState.h"
+#include "GameState.h"
 
 // These must be declared here to avoid a cyclical dependency
 class Input;
@@ -13,5 +13,5 @@ namespace global {
 	extern ResourceManager* resourceManager;
 	extern Input* input;
 	extern ObjectManager* objectManager;
-	//static GameState* state;
+	extern GameState* state;
 }
