@@ -2,10 +2,8 @@
 
 SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier, int tileWidth, int tileHeight, int tileX, int tileY) : IRenderedObject(renderLayer) {
 	setTexture(textureIdentifier);
-	this->tileWidth = tileWidth;
-	this->tileHeight = tileHeight;
-	this->tileX = tileX;
-	this->tileY = tileY;
+	setTileDimensions(tileWidth, tileHeight);
+	setTilePosition(tileX, tileY);
 	sprite.setTextureRect(sf::IntRect(tileX * tileWidth, tileY * tileHeight, tileWidth, tileHeight));
 	visible = true;
 }
@@ -27,14 +25,13 @@ sf::FloatRect SpriteContainer::getBounds() const { return sprite.getLocalBounds(
 void SpriteContainer::setTexture(std::string textureIdentifier) {
 	sf::Texture* texture = global::resourceManager->getTexture(textureIdentifier);
 	if (texture != nullptr) { sprite.setTexture(*texture); }
-	sf::FloatRect spriteBounds = sprite.getLocalBounds();
-	setOrigin({-spriteBounds.left + spriteBounds.width / 2, -spriteBounds.top + spriteBounds.height / 2});
 }
 
 void SpriteContainer::setTileDimensions(int tileWidth, int tileHeight) {
 	this->tileWidth = tileWidth;
 	this->tileHeight = tileHeight;
 	sprite.setTextureRect(sf::IntRect(tileX * tileWidth, tileY * tileHeight, tileWidth, tileHeight));
+	setOrigin({ tileWidth / 2.f, tileHeight / 2.f });
 }
 void SpriteContainer::setTileDimensions(const Vector2& dimensions) { setTileDimensions((int)dimensions.x, (int)dimensions.y); }
 

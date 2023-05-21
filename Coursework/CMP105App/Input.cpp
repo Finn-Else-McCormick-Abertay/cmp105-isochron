@@ -13,6 +13,11 @@ Input::Input() {
 	bind(sf::Keyboard::Key::D, Action::RUN_RIGHT);
 	bind(sf::Keyboard::Key::S, Action::SLIDE);
 	bind(sf::Keyboard::Key::Space, Action::JUMP);
+
+	//bind(sf::Joystick::Axis::X, Action::RUN_LEFT);
+	//bind(sf::Keyboard::Key::D, Action::RUN_RIGHT);
+	//bind(sf::Keyboard::Key::S, Action::SLIDE);
+	//bind(0, Action::JUMP);
 }
 
 void Input::update(sf::RenderWindow* window)
@@ -60,12 +65,16 @@ void Input::update(sf::RenderWindow* window)
 			activeJoystick = -1;
 			break;
 
+		case sf::Event::MouseEntered: global::objectManager->getWindow().setMouseCursorVisible(false); break;
 		case sf::Event::LostFocus:
+			global::objectManager->handleAction(Action::TABBED_OUT,false,0);
 			global::state->pauseAll();
 			window->setMouseCursorVisible(true);
 			break;
 		case sf::Event::GainedFocus:
 			global::state->unpauseAll();
+			global::objectManager->handleAction(Action::TABBED_IN, false, 0);
+			window->setMouseCursorVisible(false);
 			break;
 		case sf::Event::Closed:
 			window->close();

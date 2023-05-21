@@ -1,10 +1,13 @@
 #include "ObjectInterfaces.h"
 
-ITickedObject::ITickedObject() {
-	global::objectManager->tickRegisterObject(this);
+ITickedObject::ITickedObject(bool isUI) {
+	this->isUI = isUI;
+	if (isUI) { global::objectManager->uiRegisterObject(this); }
+	else {		global::objectManager->tickRegisterObject(this); }
 }
 ITickedObject::~ITickedObject() {
-	global::objectManager->tickDeregisterObject(this);
+	if (isUI) { global::objectManager->uiDeregisterObject(this); }
+	else {		global::objectManager->uiDeregisterObject(this); }
 }
 
 
@@ -20,13 +23,14 @@ IPhysicsObject::~IPhysicsObject() {
 
 IRenderedObject::IRenderedObject(int renderLayer, bool overlay) {
 	this->renderLayer = std::clamp(renderLayer, 0, MAX_RENDER_LAYER); this->overlay = overlay;
-	if (overlay) { global::objectManager->overlayRenderRegisterObject(this, this->renderLayer); }
-	else { global::objectManager->renderRegisterObject(this, this->renderLayer); }
+	if (overlay) {	global::objectManager->overlayRenderRegisterObject(this, this->renderLayer); }
+	else {			global::objectManager->renderRegisterObject(this, this->renderLayer); }
 }
 IRenderedObject::IRenderedObject() : IRenderedObject(0) { }
 
 IRenderedObject::~IRenderedObject() {
-	global::objectManager->renderDeregisterObject(this, renderLayer);
+	if (overlay) {	global::objectManager->overlayRenderDeregisterObject(this, renderLayer); }
+	else {			global::objectManager->renderDeregisterObject(this, renderLayer); }
 }
 
 int IRenderedObject::getRenderLayer() const { return renderLayer; }
@@ -38,11 +42,11 @@ void IRenderedObject::setRenderLayer(int newRenderLayer) {
 
 bool IRenderedObject::isOverlay() const { return overlay; }
 void IRenderedObject::setOverlay(bool newOverlay) {
-	if (overlay) { global::objectManager->overlayRenderDeregisterObject(this, renderLayer); }
-	else { global::objectManager->renderDeregisterObject(this, renderLayer); }
+	if (overlay) {	global::objectManager->overlayRenderDeregisterObject(this, renderLayer); }
+	else {			global::objectManager->renderDeregisterObject(this, renderLayer); }
 	overlay = newOverlay;
-	if (overlay) { global::objectManager->overlayRenderRegisterObject(this, renderLayer); }
-	else { global::objectManager->renderRegisterObject(this, renderLayer); }
+	if (overlay) {	global::objectManager->overlayRenderRegisterObject(this, renderLayer); }
+	else {			global::objectManager->renderRegisterObject(this, renderLayer); }
 }
 
 

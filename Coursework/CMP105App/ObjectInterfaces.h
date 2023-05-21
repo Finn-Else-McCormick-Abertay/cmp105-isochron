@@ -12,8 +12,9 @@
 
 // Hook to update tick. update will be called every frame as long as object exists.
 class ITickedObject {
+	bool isUI;
 public:
-	ITickedObject();
+	ITickedObject(bool isUI = false);
 	~ITickedObject();
 
 	virtual void update(float delta) = 0;
@@ -46,7 +47,7 @@ public:
 	void setOverlay(bool isOverlay);
 };
 
-// Hook to input. handleInputEvent will be called for every input event the window recieves
+// Hook to input. handleRawInputEvent and handleAction will be called for every input event the window recieves
 class IInputListener {
 public:
 	IInputListener();

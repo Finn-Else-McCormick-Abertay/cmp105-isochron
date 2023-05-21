@@ -26,6 +26,7 @@ class ObjectManager {
 	// Sets of object pointers to be looped through for each type of tick
 
 	std::unordered_set<ITickedObject*> tickedObjects;
+	std::unordered_set<ITickedObject*> uiTickedObjects;
 	std::unordered_set<IPhysicsObject*> physicsTickedObjects;
 	std::unordered_set<IInputListener*> inputListeners;
 
@@ -44,6 +45,9 @@ class ObjectManager {
 public:
 	void tickRegisterObject(ITickedObject* object);
 	void tickDeregisterObject(ITickedObject* object);
+
+	void uiRegisterObject(ITickedObject* object);
+	void uiDeregisterObject(ITickedObject* object);
 
 	void physicsRegisterObject(IPhysicsObject* object);
 	void physicsDeregisterObject(IPhysicsObject* object);
@@ -70,6 +74,8 @@ public:
 
 	// Calls update on all ticked objects
 	void process(float deltaTime);
+	// Calls update on all UI ticked objects
+	void uiProcess(float deltaTime);
 	// Calls physicsUpdate on all physics ticked objects
 	void physicsProcess(float deltaTime);
 

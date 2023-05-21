@@ -1,9 +1,46 @@
 #pragma once
 
+#include "Global.h"
+
 #include "TreeNode.h"
 #include "ObjectInterfaces.h"
 #include "SpriteContainer.h"
+#include "NineRectContainer.h"
+#include "BitmapText.h"
 
-class Button : public IInputListener {
+#include "Debug.h"
 
+class ButtonCallbackReciever { public: virtual void onButtonPressed(std::string buttonIdentifier) = 0; };
+
+class Button : public IInputListener, public sf::FloatRect, public NineRectContainer {
+
+	ButtonCallbackReciever* callbackReciever;
+
+	bool isHoveredOver, isPressed;
+	std::string identifier;
+
+	sf::IntRect unpressed;
+	sf::IntRect hover;
+	sf::IntRect pressed;
+
+	Vector2 rectOffset;
+	struct { int left, top, right, bottom; } margins;
+
+	void setUnpressed();
+	void setHover();
+	void setPressed();
+
+	BitmapText text;
+
+	void repinChildren() override;
+
+public:
+	Button(int renderLayer, std::string buttonIdentifier, ButtonCallbackReciever* callbackReciever, std::string textureIdentifier, BitmapFont& font, sf::Color textColor, std::string buttonText, float left, float top, float width, float height, int texLeft, int texTop, int texWidth, int texHeight, int texLeftHover = -1, int texTopHover = -1, int texLeftPressed = -1, int texTopPressed = -1, int leftMargin = -1, int topMargin = -1, int rightMargin = -1, int bottomMargin = -1);
+
+	void setBounds(float left, float top, float width, float height) override;
+	void setBounds(sf::FloatRect) override;
+
+	void render(sf::RenderWindow* window) override;
+
+	void handleRawInputEvent(sf::Event* event) override;
 };

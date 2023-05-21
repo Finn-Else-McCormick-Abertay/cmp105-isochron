@@ -4,6 +4,10 @@ void ObjectManager::tickRegisterObject(ITickedObject* object) { tickedObjects.in
 void ObjectManager::tickDeregisterObject(ITickedObject* object) { tickedObjects.erase(object); }
 
 
+void ObjectManager::uiRegisterObject(ITickedObject* object) { uiTickedObjects.insert(object); }
+void ObjectManager::uiDeregisterObject(ITickedObject* object) { uiTickedObjects.erase(object); }
+
+
 void ObjectManager::physicsRegisterObject(IPhysicsObject* object) { physicsTickedObjects.insert(object); }
 void ObjectManager::physicsDeregisterObject(IPhysicsObject* object) { physicsTickedObjects.erase(object); }
 
@@ -42,6 +46,8 @@ void ObjectManager::handleRawInputEvent(sf::Event* event) { for (IInputListener*
 void ObjectManager::handleAction(Action action, bool isHeld, float actionDelta) { for (IInputListener* listener : inputListeners) { listener->handleAction(action,isHeld,actionDelta); } }
 
 void ObjectManager::process(float deltaTime) { for (ITickedObject* object : tickedObjects) { object->update(deltaTime); } }
+
+void ObjectManager::uiProcess(float deltaTime) { for (ITickedObject* object : uiTickedObjects) { object->update(deltaTime); } }
 
 // This is done in a second step so that all forces for this frame have already been set
 void ObjectManager::physicsProcess(float deltaTime) { for (IPhysicsObject* object : physicsTickedObjects) { object->physicsUpdate(deltaTime); } }

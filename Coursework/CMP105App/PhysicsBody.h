@@ -14,11 +14,10 @@
 
 class PhysicsBody : public Collider, public IPhysicsObject {
 protected:
-	bool physicsPaused;
 	bool useGravity;
 
 	bool shouldMaintainFullMomentum = false;
-	float momentumTransferThreshold = 200;
+	float momentumTransferThreshold = 6 * METRE_IN_PIXELS;
 
 	Vector2 gravityVector;
 

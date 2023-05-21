@@ -22,12 +22,6 @@
     <Filter Include="Source Files\Objects">
       <UniqueIdentifier>{d4e0c6b0-d543-4f2b-8d63-93ddcc4ff418}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Header Files\UI">
-      <UniqueIdentifier>{1eb0b3b8-d5d5-4201-80f2-7b8849ff1ac3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source Files\UI">
-      <UniqueIdentifier>{61d15235-0e01-41b0-bc55-dcc8347eae15}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Header Files\Objects\Physics">
       <UniqueIdentifier>{ba07c0f0-ce9e-4c18-b7ba-5bc2996dc96f}</UniqueIdentifier>
     </Filter>
@@ -46,15 +40,51 @@
     <Filter Include="Source Files\Objects\Character">
       <UniqueIdentifier>{84173214-20d2-448a-8271-f0099e4aebaa}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Utility">
+      <UniqueIdentifier>{16d70072-653c-427d-905a-5ed7803edad1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Utility">
+      <UniqueIdentifier>{2bfb9d67-e1b8-466e-b525-0f4cffc8d929}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Engine">
+      <UniqueIdentifier>{830d6600-e653-4e20-94eb-c0287488154b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Engine\Input">
+      <UniqueIdentifier>{fd28fca9-5681-48e7-868b-62754be12292}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Engine">
+      <UniqueIdentifier>{85244b16-385c-4bc8-b0f5-e1aa5939eecf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Engine\Resources">
+      <UniqueIdentifier>{733a3286-b32c-4ed3-b227-e82b19e1c76d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Engine\Input">
+      <UniqueIdentifier>{33d5f970-ff4f-451f-bc35-df7145905707}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Engine\Resources">
+      <UniqueIdentifier>{5698e66e-87b4-407b-8c51-e2d22f65138e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Objects\UI">
+      <UniqueIdentifier>{61d15235-0e01-41b0-bc55-dcc8347eae15}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Objects\UI">
+      <UniqueIdentifier>{1eb0b3b8-d5d5-4201-80f2-7b8849ff1ac3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Objects\Drawable">
+      <UniqueIdentifier>{098f36f9-3dc6-428e-95b2-f144c219e23d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Objects\Drawable">
+      <UniqueIdentifier>{6d1b9c70-a4d6-4689-b23e-85c615f72cc1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Objects\UI\Menus">
+      <UniqueIdentifier>{b115c23c-aa85-46cb-9765-2ce9dae005ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Objects\UI\Menus">
+      <UniqueIdentifier>{9fd9a4a9-0f08-4a62-83af-5b88b397df8b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="ObjectManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Input.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Level.cpp">
@@ -63,29 +93,17 @@
     <ClCompile Include="SpriteContainer.cpp">
       <Filter>Source Files\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="ResourceManager.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Global.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="MousePointer.cpp">
-      <Filter>Source Files\UI</Filter>
+      <Filter>Source Files\Objects\UI</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
       <Filter>Source Files\Objects\Character</Filter>
-    </ClCompile>
-    <ClCompile Include="Vector2.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Collider.cpp">
       <Filter>Source Files\Objects\Physics</Filter>
     </ClCompile>
     <ClCompile Include="PhysicsBody.cpp">
       <Filter>Source Files\Objects\Physics</Filter>
-    </ClCompile>
-    <ClCompile Include="Debug.cpp">
-      <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="CollisionShape.cpp">
       <Filter>Source Files\Objects\Physics</Filter>
@@ -99,37 +117,70 @@
     <ClCompile Include="TreeNode.cpp">
       <Filter>Source Files\Objects\Abstract</Filter>
     </ClCompile>
+    <ClCompile Include="Debug.cpp">
+      <Filter>Source Files\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Input.cpp">
+      <Filter>Source Files\Engine\Input</Filter>
+    </ClCompile>
+    <ClCompile Include="Vector2.cpp">
+      <Filter>Source Files\Utility</Filter>
+    </ClCompile>
+    <ClCompile Include="ResourceManager.cpp">
+      <Filter>Source Files\Engine\Resources</Filter>
+    </ClCompile>
     <ClCompile Include="GameState.cpp">
+      <Filter>Source Files\Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="Global.cpp">
+      <Filter>Source Files\Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectManager.cpp">
+      <Filter>Source Files\Engine</Filter>
+    </ClCompile>
+    <ClCompile Include="NineRectContainer.cpp">
+      <Filter>Source Files\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="NineRect.cpp">
+      <Filter>Source Files\Objects\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="PauseMenu.cpp">
+      <Filter>Source Files\Objects\UI\Menus</Filter>
+    </ClCompile>
+    <ClCompile Include="MenuWindow.cpp">
+      <Filter>Source Files\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="PolygonContainer.cpp">
+      <Filter>Source Files\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="BitmapFont.cpp">
+      <Filter>Source Files\Objects\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="BitmapText.cpp">
+      <Filter>Source Files\Objects\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="BitmapFontData.cpp">
+      <Filter>Source Files\Objects\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="BitmapTextContainer.cpp">
+      <Filter>Source Files\Objects\UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ObjectManager.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Global.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Input.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Level.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SpriteContainer.h">
       <Filter>Header Files\Objects</Filter>
     </ClInclude>
-    <ClInclude Include="ResourceManager.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="MousePointer.h">
-      <Filter>Header Files\UI</Filter>
+      <Filter>Header Files\Objects\UI</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
       <Filter>Header Files\Objects\Character</Filter>
-    </ClInclude>
-    <ClInclude Include="Vector2.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Constants.h">
       <Filter>Header Files</Filter>
@@ -139,9 +190,6 @@
     </ClInclude>
     <ClInclude Include="PhysicsBody.h">
       <Filter>Header Files\Objects\Physics</Filter>
-    </ClInclude>
-    <ClInclude Include="Debug.h">
-      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="CollisionShape.h">
       <Filter>Header Files\Objects\Physics</Filter>
@@ -155,17 +203,65 @@
     <ClInclude Include="TreeNode.h">
       <Filter>Header Files\Objects\Abstract</Filter>
     </ClInclude>
-    <ClInclude Include="GameState.h">
-      <Filter>Header Files</Filter>
+    <ClInclude Include="Button.h">
+      <Filter>Header Files\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Input.h">
+      <Filter>Header Files\Engine\Input</Filter>
     </ClInclude>
     <ClInclude Include="Actions.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Engine\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceManager.h">
+      <Filter>Header Files\Engine\Resources</Filter>
     </ClInclude>
     <ClInclude Include="Util.h">
-      <Filter>Header Files</Filter>
+      <Filter>Header Files\Utility</Filter>
     </ClInclude>
-    <ClInclude Include="Button.h">
-      <Filter>Header Files\UI</Filter>
+    <ClInclude Include="Debug.h">
+      <Filter>Header Files\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Vector2.h">
+      <Filter>Header Files\Utility</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectManager.h">
+      <Filter>Header Files\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="Global.h">
+      <Filter>Header Files\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="GameState.h">
+      <Filter>Header Files\Engine</Filter>
+    </ClInclude>
+    <ClInclude Include="NineRectContainer.h">
+      <Filter>Header Files\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="NineRect.h">
+      <Filter>Header Files\Objects\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="PauseMenu.h">
+      <Filter>Header Files\Objects\UI\Menus</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuWindow.h">
+      <Filter>Header Files\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="PolygonContainer.h">
+      <Filter>Header Files\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="BitmapFont.h">
+      <Filter>Header Files\Objects\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="ResourceMap.h">
+      <Filter>Header Files\Engine\Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="BitmapText.h">
+      <Filter>Header Files\Objects\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="BitmapFontData.h">
+      <Filter>Header Files\Objects\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="BitmapTextContainer.h">
+      <Filter>Header Files\Objects\UI</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

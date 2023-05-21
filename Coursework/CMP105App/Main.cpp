@@ -15,7 +15,7 @@ int main() {
 	global::state = new GameState();
 
 	global::objectManager->setWindow(&window);
-	int overlayScale = 60; sf::View screenView = sf::View(sf::FloatRect(0, 0, 16 * overlayScale, 9 * overlayScale));
+	int overlayScale = 20; sf::View screenView = sf::View(sf::FloatRect(0, 0, 16 * overlayScale, 9 * overlayScale));
 	global::objectManager->setOverlayView(&screenView);
 
 	{ // Game scope (all ticked objects must be defined inside here so they leave the stack before the objectManager is deleted)
@@ -32,8 +32,11 @@ int main() {
 			deltaTime = clock.restart().asSeconds();
 
 			// Call update and physicsUpdate functions on all ticked objects
-			if (!global::state->testPauseFlag(PauseFlag::UPDATE)) { global::objectManager->process(deltaTime); }
-			if (!global::state->testPauseFlag(PauseFlag::PHYSICS)) { global::objectManager->physicsProcess(deltaTime); }
+			if (!global::state->testPauseFlag(PauseFlag::UPDATE))  {
+				global::objectManager->process(deltaTime);
+				if (!global::state->testPauseFlag(PauseFlag::PHYSICS)) { global::objectManager->physicsProcess(deltaTime); }
+			}
+			if (!global::state->testPauseFlag(PauseFlag::UI))	   { global::objectManager->uiProcess(deltaTime); }
 
 			// Call render functions on all rendered objects
 			if (!global::state->testPauseFlag(PauseFlag::RENDER)) { global::objectManager->render(); }

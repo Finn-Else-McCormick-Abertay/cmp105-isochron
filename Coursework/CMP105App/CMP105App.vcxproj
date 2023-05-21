@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -158,12 +158,22 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BitmapFont.cpp" />
+    <ClCompile Include="BitmapFontData.cpp" />
+    <ClCompile Include="BitmapText.cpp" />
+    <ClCompile Include="BitmapTextContainer.cpp" />
+    <ClCompile Include="Button.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="MenuWindow.cpp" />
+    <ClCompile Include="NineRect.cpp" />
+    <ClCompile Include="NineRectContainer.cpp" />
+    <ClCompile Include="PauseMenu.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Collider.cpp" />
     <ClCompile Include="CollisionShape.cpp" />
     <ClCompile Include="Debug.cpp" />
     <ClCompile Include="GameState.cpp" />
+    <ClCompile Include="PolygonContainer.cpp" />
     <ClCompile Include="TreeNode.cpp" />
     <ClCompile Include="Global.cpp" />
     <ClCompile Include="Input.cpp" />
@@ -179,13 +189,23 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Actions.h" />
+    <ClInclude Include="BitmapFont.h" />
+    <ClInclude Include="BitmapFontData.h" />
+    <ClInclude Include="BitmapText.h" />
+    <ClInclude Include="BitmapTextContainer.h" />
     <ClInclude Include="Button.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="MenuWindow.h" />
+    <ClInclude Include="NineRect.h" />
+    <ClInclude Include="NineRectContainer.h" />
+    <ClInclude Include="PauseMenu.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Collider.h" />
     <ClInclude Include="CollisionShape.h" />
     <ClInclude Include="Debug.h" />
     <ClInclude Include="GameState.h" />
+    <ClInclude Include="PolygonContainer.h" />
+    <ClInclude Include="ResourceMap.h" />
     <ClInclude Include="TreeNode.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="Input.h" />

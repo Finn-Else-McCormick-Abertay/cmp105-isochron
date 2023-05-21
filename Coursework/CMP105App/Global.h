@@ -8,10 +8,11 @@
 // These must be declared here to avoid a cyclical dependency
 class Input;
 class ObjectManager;
+class ResourceManager;
 
 namespace global {
-	extern ResourceManager* resourceManager;
 	extern Input* input;
 	extern ObjectManager* objectManager;
 	extern GameState* state;
+	extern ResourceManager* resourceManager;
 }
