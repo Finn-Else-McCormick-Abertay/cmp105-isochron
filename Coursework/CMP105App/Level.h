@@ -16,7 +16,7 @@ class Level
 public:
 	int cameraScale = 25;
 	Camera camera = Camera(sf::View(Vector2(),Vector2(16 * cameraScale, 9 * cameraScale)));
-	//SpriteContainer sprite = SpriteContainer(100,TextureIdentifier::testBox,8,8);
+	SpriteContainer sprite = SpriteContainer(100,TextureIdentifier::testBox,8,8);
 	Player dynamicBody;
 	PhysicsBody groundBody = PhysicsBody(INFINITY,0,1,false);
 	PhysicsBody wallBody = PhysicsBody(INFINITY, 0, 1, false); PhysicsBody wallBody2 = PhysicsBody(INFINITY, 0, 1, false);

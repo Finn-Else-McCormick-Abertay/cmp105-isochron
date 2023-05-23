@@ -41,7 +41,6 @@ void ObjectManager::deregisterCollider(ICollider* collider, LayerFlags layerFlag
 	}
 }
 
-
 void ObjectManager::handleRawInputEvent(sf::Event* event) { for (IInputListener* listener : inputListeners) { listener->handleRawInputEvent(event); } }
 void ObjectManager::handleAction(Action action, bool isHeld, float actionDelta) { for (IInputListener* listener : inputListeners) { listener->handleAction(action,isHeld,actionDelta); } }
 
@@ -59,12 +58,11 @@ void ObjectManager::render() {
 	for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
 
 	// Render debug elements
-	for (auto it = debugRenderQueue.cbegin(), next_it = it; it != debugRenderQueue.cend(); it = next_it) {
-		++next_it; // This weird loop structure is necessary to allow us to erase from the map while looping through it
+	for (auto it = debugRenderQueue.cbegin(); it != debugRenderQueue.cend();) {
 		sf::Drawable* drawable = it->first; window->draw(*drawable); debugRenderQueue[drawable]--;
 		if (debugRenderQueue[drawable] <= 0) { debugRenderQueue.erase(drawable); delete drawable; }
+		else { ++it; }
 	}
-
 	// Render UI on top
 	window->setView(*overlayView);
 	for (auto& map : overlayRenderOrder) { for (IRenderedObject* object : map) { object->render(window); } }

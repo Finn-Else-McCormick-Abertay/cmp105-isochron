@@ -9,6 +9,12 @@ const struct TextureIdentifier {
 	inline static const std::string ui = "ui";
 };
 
+const struct SoundBufferIdentifier {
+	inline static const std::string menuMove = "menu/move.wav";
+	inline static const std::string menuConfirm = "menu/confirm.wav";
+};
+
+
 const struct BitmapFontIdentifier {
 	inline static const std::string gelatin = "gelatin mono";
 	inline static const std::string nineteenEighty = "1980_v23_style1";
@@ -18,7 +24,7 @@ inline static const std::unordered_map<std::string, FontData> DEFAULT_FONT_DATA 
 	{ BitmapFontIdentifier::gelatin, FontData(7, 10, 1, 1, {
 		{'j',GlyphData(false,true,false,false,0,2)}
 		})},
-	{ BitmapFontIdentifier::nineteenEighty, FontData(9, 10, 1, 3, {
+	{ BitmapFontIdentifier::nineteenEighty, FontData(9, 10, 2, 3, {
 		{'E',GlyphData(false,true,false,false,0,1)},
 		{'F',GlyphData(false,true,false,false,0,1)},
 		{'I',GlyphData(true,true,false,false,1,2)},

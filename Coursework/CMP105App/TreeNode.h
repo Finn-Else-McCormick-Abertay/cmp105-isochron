@@ -8,6 +8,8 @@
 #include "Debug.h"
 
 class TreeNode : public sf::Transformable {
+	bool visible; bool wasVisible;
+	
 protected:
 	TreeNode* parent;
 	std::unordered_set<TreeNode*> children;
@@ -19,6 +21,8 @@ protected:
 	void pinToParent();
 	// Call pinToParent on all children
 	virtual void repinChildren();
+
+	void cascadeVisibility(bool);
 
 public:
 	TreeNode(TreeNode* parent);
@@ -39,4 +43,8 @@ public:
 
 	void setRotation(float angle);
 	void rotate(float angle);
+
+	bool isVisible() const;
+	virtual void setVisible(bool);
+	void show(); void hide();
 };

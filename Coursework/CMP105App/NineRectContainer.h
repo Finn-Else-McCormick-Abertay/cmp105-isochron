@@ -8,7 +8,6 @@
 
 class NineRectContainer : public TreeNode, public IRenderedObject {
 	NineRect nineRect;
-	bool visible;
 
 protected: void repinChildren() override;
 public:
@@ -24,7 +23,4 @@ public:
 	void setTextureBounds(sf::IntRect, int leftMargin = -1, int topMargin = -1, int rightMargin = -1, int bottomMargin = -1);
 
 	void render(sf::RenderWindow* window);
-
-	bool isVisible();
-	void setVisible(bool);
 };

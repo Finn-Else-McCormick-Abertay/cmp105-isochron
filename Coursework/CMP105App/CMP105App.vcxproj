@@ -167,6 +167,7 @@
     <ClCompile Include="MenuWindow.cpp" />
     <ClCompile Include="NineRect.cpp" />
     <ClCompile Include="NineRectContainer.cpp" />
+    <ClCompile Include="OptionsMenu.cpp" />
     <ClCompile Include="PauseMenu.cpp" />
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="Collider.cpp" />
@@ -198,6 +199,7 @@
     <ClInclude Include="MenuWindow.h" />
     <ClInclude Include="NineRect.h" />
     <ClInclude Include="NineRectContainer.h" />
+    <ClInclude Include="OptionsMenu.h" />
     <ClInclude Include="PauseMenu.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Collider.h" />

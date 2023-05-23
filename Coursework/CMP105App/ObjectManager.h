@@ -7,6 +7,7 @@
 #include "ObjectInterfaces.h"
 
 #include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/Audio/Sound.hpp>
 #include <unordered_set>
 #include <unordered_map>
 #include <bitset>
@@ -33,7 +34,7 @@ class ObjectManager {
 	// Arrays of sets, giving a seperate set for each layer
 
 	std::unordered_set<IRenderedObject*> renderOrder[MAX_RENDER_LAYER+1];
-	std::unordered_set<IRenderedObject*> overlayRenderOrder[MAX_RENDER_LAYER + 1];
+	std::unordered_set<IRenderedObject*> overlayRenderOrder[MAX_RENDER_LAYER+1];
 	std::unordered_set<ICollider*> collisionLayers[MAX_COLLISION_LAYER+1];
 
 	// Objects to be rendered at the end of the frame, for debug purposes

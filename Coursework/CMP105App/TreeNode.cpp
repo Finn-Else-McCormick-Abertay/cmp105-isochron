@@ -1,6 +1,6 @@
 #include "TreeNode.h"
 
-TreeNode::TreeNode() { parent = nullptr; }
+TreeNode::TreeNode() { parent = nullptr; visible = true; wasVisible = true; }
 TreeNode::TreeNode(TreeNode* parent) : TreeNode() { if (parent != nullptr) { parent->addChild(this); } }
 
 TreeNode::~TreeNode() {
@@ -62,4 +62,23 @@ void TreeNode::setRotation(float angle) {
 void TreeNode::rotate(float angle) {
 	if (parent != nullptr) { rotationOffset += angle; pinToParent(); }
 	else { sf::Transformable::rotate(angle); } repinChildren();
+}
+
+
+
+
+bool TreeNode::isVisible() const { return visible; }
+void TreeNode::setVisible(bool newVisible) {
+	if (visible == newVisible) { return; }
+
+	if (newVisible == false) { wasVisible = visible; }
+	visible = newVisible;
+	for (TreeNode* child : children) { child->cascadeVisibility(newVisible); }
+}
+void TreeNode::show() { setVisible(true); }
+void TreeNode::hide() { setVisible(false); }
+
+void TreeNode::cascadeVisibility(bool newVisible) {
+	if (newVisible == true) { visible = wasVisible; } else { wasVisible = visible; visible = false; }
+	for (TreeNode* child : children) { child->cascadeVisibility(newVisible); }
 }

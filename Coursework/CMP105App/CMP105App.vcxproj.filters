@@ -168,6 +168,9 @@
     <ClCompile Include="BitmapTextContainer.cpp">
       <Filter>Source Files\Objects\UI</Filter>
     </ClCompile>
+    <ClCompile Include="OptionsMenu.cpp">
+      <Filter>Source Files\Objects\UI\Menus</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Level.h">
@@ -262,6 +265,9 @@
     </ClInclude>
     <ClInclude Include="BitmapTextContainer.h">
       <Filter>Header Files\Objects\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="OptionsMenu.h">
+      <Filter>Header Files\Objects\UI\Menus</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

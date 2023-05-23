@@ -8,6 +8,6 @@ void BitmapTextContainer::repinChildren() {
 	text.setPosition(getPosition()); text.setRotation(getRotation()); text.setScale(getScale());
 }
 
-void BitmapTextContainer::render(sf::RenderWindow* window) { window->draw(text); }
+void BitmapTextContainer::render(sf::RenderWindow* window) { if (isVisible()) { window->draw(text); } }
 
 void BitmapTextContainer::setText(std::string s) { text.setText(s); }

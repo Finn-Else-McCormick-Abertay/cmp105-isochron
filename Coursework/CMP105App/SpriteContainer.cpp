@@ -5,7 +5,6 @@ SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier,
 	setTileDimensions(tileWidth, tileHeight);
 	setTilePosition(tileX, tileY);
 	sprite.setTextureRect(sf::IntRect(tileX * tileWidth, tileY * tileHeight, tileWidth, tileHeight));
-	visible = true;
 }
 SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier, int tileWidth, int tileHeight) : SpriteContainer::SpriteContainer(renderLayer, textureIdentifier, tileWidth, tileHeight, 0, 0) {}
 SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier) : SpriteContainer::SpriteContainer(renderLayer, textureIdentifier, 0, 0) {
@@ -13,7 +12,7 @@ SpriteContainer::SpriteContainer(int renderLayer, std::string textureIdentifier)
 	setTileDimensions(size.x, size.y);
 }
 SpriteContainer::SpriteContainer() : IRenderedObject() {
-	tileHeight = 0; tileWidth = 0; tileX = 0; tileY = 0; visible = false;
+	tileHeight = 0; tileWidth = 0; tileX = 0; tileY = 0;
 }
 
 
@@ -49,8 +48,4 @@ void SpriteContainer::repinChildren() {
 }
 
 
-void SpriteContainer::render(sf::RenderWindow* window) { if (visible) { window->draw(sprite); } }
-
-
-bool SpriteContainer::isVisible() { return visible; }
-void SpriteContainer::setVisible(bool newVisible) { visible = newVisible; }
+void SpriteContainer::render(sf::RenderWindow* window) { if (isVisible()) { window->draw(sprite); } }

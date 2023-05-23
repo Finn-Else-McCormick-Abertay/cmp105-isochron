@@ -1,22 +1,24 @@
 #pragma once
 
-#include "MousePointer.h"
 #include "MenuWindow.h"
+#include "MousePointer.h"
+#include "OptionsMenu.h"
 
-class PauseListener;
-
-class PauseMenu : public MenuWindow {
+class PauseMenu : public MenuWindow, public WindowOwner {
 	MousePointer mouse;
+
+	OptionsMenu* optionsMenu;
+
 public:
-	PauseListener* owner;
+	PauseMenu(WindowOwner* owner);
+	~PauseMenu();
 
-	PauseMenu();
-
-	void onButtonPressed(std::string buttonIdentifier);
+	void onButtonPressed(std::string buttonIdentifier) override;
+	void returnFrom(MenuWindow* window) override;
 };
 
-class PauseListener : public IInputListener, public ITickedObject {
-	bool isOpen = false; bool shouldClose = false;
+class PauseListener : public IInputListener, public ITickedObject, public WindowOwner {
+	bool isOpen; bool shouldClose; bool firstFrame;
 
 	PauseMenu* menu;
 
@@ -28,6 +30,7 @@ public:
 	void close();
 
 	void handleAction(Action action, bool isHeld, float actionDelta) override;
+	void returnFrom(MenuWindow*) override;
 
 	void update(float delta) override;
 };

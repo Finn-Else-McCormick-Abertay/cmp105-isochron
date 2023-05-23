@@ -17,6 +17,18 @@ sf::Texture* ResourceManager::getTexture(std::string identifier, bool isFontText
 	return nullptr;
 }
 
+const sf::SoundBuffer* ResourceManager::getSoundBuffer(std::string identifier) {
+	if (loadedSoundBuffers.contains(identifier)) { return &loadedSoundBuffers[identifier]; }
+
+	std::string path = "Assets/audio/" + identifier;
+	sf::SoundBuffer soundBuffer;
+	if (soundBuffer.loadFromFile(path)) {
+		loadedSoundBuffers[identifier] = soundBuffer;
+		return &loadedSoundBuffers[identifier];
+	}
+	return nullptr;
+}
+
 sf::Font* ResourceManager::getFont(std::string identifier) {
 	if (loadedFonts.contains(identifier)) { return &loadedFonts[identifier]; }
 

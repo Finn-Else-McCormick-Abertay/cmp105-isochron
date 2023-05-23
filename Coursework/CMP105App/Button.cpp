@@ -8,8 +8,10 @@ Button::Button(int renderLayer, std::string buttonIdentifier, ButtonCallbackReci
 			int leftMargin, int topMargin, int rightMargin, int bottomMargin) :
 	NineRectContainer(renderLayer,textureIdentifier,left,top,width,height,texLeft,texTop,texWidth,texHeight,leftMargin,topMargin,rightMargin,bottomMargin) {
 
+	active = true;
+
 	this->callbackReciever = callbackReciever; identifier = buttonIdentifier;
-	isHoveredOver = false; isPressed = false;
+	isHoveredOver = false; isPressed = false; isFocused = false;
 	
 	text = BitmapText(font, buttonText, textColor);
 
@@ -29,6 +31,11 @@ Button::Button(int renderLayer, std::string buttonIdentifier, ButtonCallbackReci
 
 	margins = { leftMargin,topMargin,rightMargin,bottomMargin };
 
+	moveSound.setBuffer(*global::resourceManager->getSoundBuffer(SoundBufferIdentifier::menuMove));
+	moveSound.setVolume(100); moveSound.setRelativeToListener(true);
+	confirmSound.setBuffer(*global::resourceManager->getSoundBuffer(SoundBufferIdentifier::menuConfirm));
+	confirmSound.setVolume(100); confirmSound.setRelativeToListener(true);
+
 	setBounds(left, top, width, height);
 	setUnpressed();
 }
@@ -38,11 +45,14 @@ void Button::setUnpressed() { setTextureBounds(unpressed, margins.left, margins.
 void Button::setHover() { setTextureBounds(hover, margins.left, margins.top, margins.right, margins.bottom); }
 void Button::setPressed() { setTextureBounds(pressed,margins.left,margins.top,margins.right,margins.bottom); }
 
+void Button::gainFocus() { isFocused = true; moveSound.play(); if (!isPressed) { setHover(); } }
+void Button::loseFocus() { isFocused = false; if (!isPressed && !isHoveredOver) { setUnpressed(); } }
+void Button::press() { callbackReciever->onButtonPressed(identifier); confirmSound.play(); }
 
 void Button::repinChildren() {
 	NineRectContainer::repinChildren();
 	Vector2 pos = getPosition();
-	text.setPosition(pos); // Rotation doesn't really work cause of the rect so I'm ignoring it
+	text.setPosition(pos); // Rotation doesn't really work cause of the rect and it's UI anyway so I'm ignoring it
 	left = pos.x + rectOffset.x; top = pos.y + rectOffset.y;
 }
 
@@ -57,17 +67,23 @@ void Button::setBounds(sf::FloatRect newRect) { setBounds(newRect.left, newRect.
 
 
 void Button::render(sf::RenderWindow* window) {
-	NineRectContainer::render(window);
-	window->draw(text);
+	if (isVisible()) {
+		NineRectContainer::render(window);
+		window->draw(text);
+	}
 }
 
 
 void Button::handleRawInputEvent(sf::Event* event) {
+	if (!active) { return; }
+
 	switch (event->type) {
 	case sf::Event::MouseMoved:
-		{ bool hover = contains(global::objectManager->getWindow().mapPixelToCoords({ event->mouseMove.x, event->mouseMove.y }, global::objectManager->getOverlayView()));
-		if (!isPressed) { if (!isHoveredOver && hover) { setHover(); } else if (isHoveredOver && !hover) { setUnpressed(); } }
-		isHoveredOver = hover; }
+	{
+		bool hover = contains(global::objectManager->getWindow().mapPixelToCoords({ event->mouseMove.x, event->mouseMove.y }, global::objectManager->getOverlayView()));
+		if (!isPressed) { if (!isHoveredOver && hover) { setHover(); moveSound.play(); } else if (isHoveredOver && !hover && !isFocused) { setUnpressed(); } }
+		isHoveredOver = hover;
+	}
 		break;
 	case sf::Event::MouseButtonPressed:
 		isHoveredOver = contains(global::objectManager->getWindow().mapPixelToCoords({ event->mouseButton.x, event->mouseButton.y }, global::objectManager->getOverlayView()));
@@ -76,7 +92,10 @@ void Button::handleRawInputEvent(sf::Event* event) {
 	case sf::Event::MouseButtonReleased:
 		isHoveredOver = contains(global::objectManager->getWindow().mapPixelToCoords({ event->mouseButton.x, event->mouseButton.y }, global::objectManager->getOverlayView()));
 		isPressed = false;
-		if (isHoveredOver) { setHover(); callbackReciever->onButtonPressed(identifier); } else { setUnpressed(); }
+		if (isHoveredOver) { setHover(); press(); } else if (isFocused) { setHover(); } else { setUnpressed(); }
 		break;
 	}
 }
+
+bool Button::isActive() { return active; }
+void Button::setActive(bool newActive) { active = newActive; if (!active) { setUnpressed(); } else if (isHoveredOver) { setHover(); } }

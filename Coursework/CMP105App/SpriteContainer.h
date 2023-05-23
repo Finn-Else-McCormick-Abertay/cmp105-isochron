@@ -12,7 +12,6 @@ class SpriteContainer : public TreeNode, public IRenderedObject {
 
 	int tileWidth, tileHeight;
 	int tileX, tileY;
-	bool visible;
 
 	void repinChildren() override;
 
@@ -32,7 +31,4 @@ public:
 	void setTilePosition(const Vector2& tilePos);
 
 	void render(sf::RenderWindow* window) override;
-
-	bool isVisible();
-	void setVisible(bool);
 };

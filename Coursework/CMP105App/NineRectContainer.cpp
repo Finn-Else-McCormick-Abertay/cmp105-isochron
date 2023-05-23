@@ -6,12 +6,11 @@ NineRectContainer::NineRectContainer(int renderLayer, std::string textureIdentif
 	setTexture(textureIdentifier);
 	setTextureBounds(texLeft, texTop, texWidth, texHeight, leftMargin, topMargin, rightMargin, bottomMargin);
 	setBounds(left, top, width, height);
-	visible = true;
 }
 NineRectContainer::NineRectContainer(int renderLayer, std::string textureIdentifier, sf::FloatRect rect, sf::IntRect texRect,
 	int leftMargin, int topMargin, int rightMargin, int bottomMargin) : NineRectContainer(renderLayer, textureIdentifier,
 		rect.left, rect.top, rect.width, rect.height, texRect.left, texRect.top, texRect.width, texRect.height, leftMargin, topMargin, rightMargin, bottomMargin) {}
-NineRectContainer::NineRectContainer() : IRenderedObject(0,true) { visible = false; }
+NineRectContainer::NineRectContainer() : IRenderedObject(0,true) { }
 
 
 
@@ -41,7 +40,4 @@ void NineRectContainer::repinChildren() {
 }
 
 
-void NineRectContainer::render(sf::RenderWindow* window) { if (visible) { window->draw(nineRect); } }
-
-bool NineRectContainer::isVisible() { return visible; };
-void NineRectContainer::setVisible(bool newVisible) { visible = newVisible; };
+void NineRectContainer::render(sf::RenderWindow* window) { if (isVisible()) { window->draw(nineRect); } }
