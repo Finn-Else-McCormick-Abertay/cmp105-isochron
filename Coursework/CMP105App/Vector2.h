@@ -12,13 +12,20 @@ public:
 	template<typename T> Vector2(const sf::Vector2<T>&);
 	Vector2(const Vector2&);
 
-	static const float magnitude(const Vector2&); const float magnitude();
-	static const Vector2 normalised(const Vector2&); const Vector2 normalised();
-	static const Vector2 rotatedBy(const Vector2&, const double angle); const Vector2 rotatedBy(const double angle);
+	static const float magnitude(const Vector2&); const float magnitude() const;
+	static Vector2 normalised(const Vector2&); Vector2 normalised() const;
+	static Vector2 rotatedBy(const Vector2&, const float angle); Vector2 rotatedBy(const float angle) const;
 
-	static const double dot(const Vector2& firstVector, const Vector2& secondVector); const double dot(const Vector2 otherVector);
-	static const double cross(const Vector2& firstVector, const Vector2& secondVector); const double cross(const Vector2 otherVector);
-	static const double angleTo(const Vector2& firstVector, const Vector2& secondVector); const double angleTo(const Vector2 otherVector);
+	static const float dot(const Vector2& firstVector, const Vector2& secondVector); const float dot(const Vector2 otherVector) const;
+	static const float cross(const Vector2& firstVector, const Vector2& secondVector); const float cross(const Vector2 otherVector) const;
+	static Vector2 cross(const Vector2& vector, const float scalar);
+	static Vector2 cross(const float scalar, const Vector2& vector);
+	static const float angleTo(const Vector2& firstVector, const Vector2& secondVector); const float angleTo(const Vector2 otherVector) const;
+
+	static const Vector2 UP;
+	static const Vector2 DOWN;
+	static const Vector2 LEFT;
+	static const Vector2 RIGHT;
 };
 
 std::ostream& operator <<(std::ostream& stream, const Vector2& vector); // Allow Vector2s to be easily printed

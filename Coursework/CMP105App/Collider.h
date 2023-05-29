@@ -9,7 +9,6 @@
 #include <bitset>
 #include <vector>
 #include <unordered_set>
-#include <unordered_map>
 
 #include "Debug.h"
 
@@ -17,8 +16,6 @@ class Collider : public TreeNode, public ITickedObject, public ICollider {
 	LayerFlags maskFlags; // Layers collider checks against
 
 	std::unordered_set<CollisionShape*> shapes; // Shapes can only be convex so you need multiple to represent concave shapes
-
-	std::unordered_map<Collider*,Vector2> thisFrameCollisions;
 
 	bool renderDebug;
 
@@ -29,10 +26,13 @@ public:
 	// Test for collisions with all colliders in masked layers
 	void update(float delta);
 
-	virtual void onCollide(Collider* collider, CollisionLayer layer, Vector2& normal);
+	virtual void onCollide(Collider* collider, CollisionInfo& info);
+
+	//std::vector<Vector2> calculateCollisionPoints(CollisionShape::SignificantEdgeInfo& info, CollisionShape::SignificantEdgeInfo& otherInfo) const;
 
 	std::unordered_set<CollisionShape*> getShapes() const;
-	std::unordered_map<Collider*, Vector2> getThisFrameCollisions() const;
+
+	virtual Vector2 getVelocity() const;
 
 	bool isMaskingLayer(CollisionLayer layer) const;
 

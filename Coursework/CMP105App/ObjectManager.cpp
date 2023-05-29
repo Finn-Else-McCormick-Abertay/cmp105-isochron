@@ -52,16 +52,16 @@ void ObjectManager::uiProcess(float deltaTime) { for (ITickedObject* object : ui
 void ObjectManager::physicsProcess(float deltaTime) { for (IPhysicsObject* object : physicsTickedObjects) { object->physicsUpdate(deltaTime); } }
 
 void ObjectManager::render() {
-	window->clear(sf::Color::White);
+	window->clear(backgroundColour);
 	// Render scene
 	window->setView(*activeView);
 	for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
 
 	// Render debug elements
-	for (auto it = debugRenderQueue.cbegin(); it != debugRenderQueue.cend();) {
+	for (auto it = debugRenderQueue.cbegin(), next_it = it; it != debugRenderQueue.cend(); it = next_it) {
+		++next_it; // This loop structure lets us delete from the set while looping through it
 		sf::Drawable* drawable = it->first; window->draw(*drawable); debugRenderQueue[drawable]--;
 		if (debugRenderQueue[drawable] <= 0) { debugRenderQueue.erase(drawable); delete drawable; }
-		else { ++it; }
 	}
 	// Render UI on top
 	window->setView(*overlayView);

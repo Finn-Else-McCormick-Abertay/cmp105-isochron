@@ -23,6 +23,7 @@ class ICollider;
 
 class ObjectManager {
 	sf::RenderWindow* window;
+	sf::Color backgroundColour = sf::Color(200,191,199,255);
 
 	// Sets of object pointers to be looped through for each type of tick
 

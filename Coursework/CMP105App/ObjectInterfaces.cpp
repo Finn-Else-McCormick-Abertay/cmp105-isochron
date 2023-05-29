@@ -5,7 +5,7 @@ ITickedObject::ITickedObject(bool isUI) {
 	if (isUI) { global::objectManager->uiRegisterObject(this); } else { global::objectManager->tickRegisterObject(this); }
 }
 ITickedObject::~ITickedObject() {
-	if (isUI) { global::objectManager->uiDeregisterObject(this); } else { global::objectManager->uiDeregisterObject(this); }
+	if (isUI) { global::objectManager->uiDeregisterObject(this); } else { global::objectManager->tickDeregisterObject(this); }
 }
 
 

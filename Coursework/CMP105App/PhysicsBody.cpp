@@ -1,128 +1,127 @@
 #include "PhysicsBody.h"
 
-PhysicsBody::PhysicsBody(float mass, float elasticity, float roughness, bool useGravity) : IPhysicsObject() {
+PhysicsBody::PhysicsBody(float mass, float staticFriction, float kinematicFriction, float elasticity, bool useGravity) : IPhysicsObject() {
 	// Set defaults
 	this->useGravity = useGravity; gravityVector = DEFAULT_GRAVITY;
-	setMass(mass);
-	this->velocity = Vector2();
-	this->elasticity = elasticity;
-	this->roughness = roughness;
+	this->velocity = Vector2(); this->acceleration = Vector2();
+	setMass(mass); setFriction(staticFriction, kinematicFriction); setElasticity(elasticity);
 }
-PhysicsBody::PhysicsBody(float mass, float elasticity, float roughness) : PhysicsBody(mass, elasticity, roughness, true) {}
-PhysicsBody::PhysicsBody(float mass) : PhysicsBody(mass, 0, 1, true) {}
-PhysicsBody::PhysicsBody(bool useGravity) : PhysicsBody(1, 0, 1, useGravity) {}
+PhysicsBody::PhysicsBody(float mass, float staticFriction, float kinematicFriction, float elasticity) : PhysicsBody(mass, staticFriction, kinematicFriction, elasticity, true) {}
+PhysicsBody::PhysicsBody(float mass) : PhysicsBody(mass, 1, 0.5, 0, true) {}
+PhysicsBody::PhysicsBody(bool useGravity) : PhysicsBody(1, 1, 0.5, 0, useGravity) {}
 PhysicsBody::PhysicsBody() : PhysicsBody(true) {}
 
-
-// Apply force for this frame
-void PhysicsBody::applyForce(Vector2 force, Vector2 point) {
-	Vector2 relativePoint = point - TreeNode::getPosition(); // Point of application relative to origin
-	thisFrameForces.push_back({ force,relativePoint });
-}
-void PhysicsBody::applyForce(Vector2 force) { thisFrameForces.push_back({ force, Vector2() }); }
-
-Vector2 PhysicsBody::calculateResultant(std::vector<Force> forces) const {
-	//double resultantTorque = 0;
+Vector2 PhysicsBody::calculateResultant(std::vector<Vector2> forces) const {
+	//float resultantTorque = 0;
 	Vector2 resultantForce;
-	for (Force force : forces) {
-		Vector2 forceVector = force.vector;
-		Vector2 relativePoint = force.point;
-
-		//double angle = force.angleTo(relativePoint);
-		//double distance = relativePoint.magnitude();
-		//double mag = force.magnitude();
-
-		//double forcePerpendicular = sin(angle)*mag;
-		//double forceParallel = cos(angle)*mag;
-
-		//resultantTorque += forcePerpendicular * distance;//??
-
-		//double globalAngle = Vector2(0, 1).angleTo(relativePoint);
-		//resultantForce += Vector2(0,forceParallel).rotatedBy(globalAngle);
-
-		resultantForce += forceVector;
-	}
-	return resultantForce;
+	for (Vector2 force : forces) { resultantForce += force; /* float torque = 0; for (Vector2& point : force.points) { torque += point.cross(force.vector); } resultantTorque += torque; */ 	}
+	return resultantForce;//, resultantTorque };
 }
 
-void PhysicsBody::physicsUpdate(float deltaTime) {
-	groundedVectors.clear();
-
-	if (useGravity) { applyForce(gravityVector); }
-
-	Vector2 resultantForce = calculateResultant(thisFrameForces);
-
-	Vector2 acceleration = resultantForce * inverseMass;
-	velocity += acceleration * deltaTime;
-
-	std::vector<Force> collisionForces = {};
-	Vector2 resultantFriction;
-	for (const std::pair<Collider*, Vector2>& pair : getThisFrameCollisions()) {
+void PhysicsBody::respondToCollisions(std::unordered_map<Collider*, CollisionInfo>& collisions) {
+	for (auto& pair : collisions) {
 		Collider* collider = pair.first;
 		try {
-			/* Momentum is technically being lost in this operation, but, as long as the other collider is also trying to collide with this
-				one, it will balance itself out and momentum will be conserved. It doesn't matter when colliding with the infinite-mass walls. */
+			PhysicsBody* body = (PhysicsBody*)collider; CollisionInfo collision = pair.second;
 
-			PhysicsBody* body = (PhysicsBody*)collider; Vector2 normal = pair.second;
 			Vector2 relativeVelocity = velocity - body->getVelocity();
-			Vector2 dir = normal.normalised(); Vector2 edge = Vector2(-dir.y, dir.x).normalised();
-			float velocityAlongNormal = relativeVelocity.dot(dir); float velocityAlongEdge = relativeVelocity.dot(edge);
+			Vector2 edge = Vector2(-collision.normal.y, collision.normal.x);
 
-			if (velocityAlongNormal < 0) { // If moving into the collider
-				groundedVectors.push_back(-dir);
+			float velocityAlongNormal = relativeVelocity.dot(collision.normal); float velocityAlongEdge = relativeVelocity.dot(edge);
+
+			if (velocityAlongNormal <= 0) { // If moving into the collider
+				groundedVectors.push_back(-collision.normal);
+				move(collision.normal * collision.depth);
+				// If majorly inside the collider, move out of it, since the collison response itself won't solve that
+				// (it's using formulae from the real world where objects don't clip inside each other)
 
 				float coefficientOfRestitution = elasticity * body->getElasticity(); // This might potentially be slightly wrong (?) but right now it's fine
 				float sumInverseMass = (inverseMass + body->getInverseMass());
 
-				float impulseStrength = -(1 + coefficientOfRestitution) * velocityAlongNormal / sumInverseMass;
-				collisionForces.push_back({ dir * impulseStrength, Vector2() });
-				if (shouldMaintainFullMomentum && velocity.magnitude() > momentumTransferThreshold) {
-					Vector2 accelerationDirection = acceleration.normalised();
-					accelerationDirection.y *= -1;
-					float dottedAcceleration = accelerationDirection.dot(edge);
-					float multiplier = (dottedAcceleration > 0 ? 1.f : -1.f);
-					collisionForces.push_back({ edge * (-velocityAlongNormal - std::min(impulseStrength,momentumTransferThreshold)) * multiplier, Vector2()});
+				/*
+				float angularVelocityAlongNormal = 0;
+				for (Vector2& point : collisionPoints) {
+					Vector2 angularVelocityAtCollisionPoint = inverseInertiaTensor * Vector2::cross(Vector2::cross(point, collision.normal), point);
+
+					Vector2 bodyLocalCollisionPoint = body->getTransform().transformPoint(getTransform().transformPoint(point));
+					Vector2 bodyAngularVelocityAtCollisionPoint = body->getInverseInertiaTensor() * Vector2::cross(Vector2::cross(bodyLocalCollisionPoint, -collision.normal), bodyLocalCollisionPoint);
+
+					float angularVelocityAlongNormal = Vector2::dot(angularVelocityAtCollisionPoint - bodyAngularVelocityAtCollisionPoint, collision.normal);
 				}
+				*/
 
-				if (velocityAlongEdge > 0) { edge = -edge; }
-				velocityAlongEdge = std::abs(velocityAlongEdge);
-				float coefficientOfFriction = roughness * body->getRoughness(); // This is physically nonsense but a workable approximation for now
-				Vector2 friction = edge * std::min(velocityAlongEdge, impulseStrength * coefficientOfFriction) / sumInverseMass;
+				float impulseStrength = -(1 + coefficientOfRestitution) * velocityAlongNormal / (sumInverseMass);// + angularVelocityAlongNormal);
 
-				resultantFriction += friction;
+				applyImpulse(collision.normal * impulseStrength * inverseMass);//, collision.points);
+
+				// Not how friction coefficients work but it works for now and they literally can't be described by maths anyway
+				float coefficientOfFriction = ((abs(velocityAlongEdge) < 0.1) ? staticFrictionCoefficient : kinematicFrictionCoefficient);
+				float frictionIntensity = std::min(abs(velocityAlongEdge), impulseStrength * coefficientOfFriction / METRE_IN_PIXELS);
+				if (velocityAlongEdge > 0) { edge *= -1.f; }
+				applyImpulse(edge * (frictionIntensity));
+
+				specialCollisionResponse(relativeVelocity,collision.normal,impulseStrength,collision);
 			}
 		}
 		catch (int code) { debug::print("Collision between ", this, " and ", collider, " threw exception : ", code); }
 		// The try/catch is to catch any potential exception from casting the collider pointer to a physics body pointer
 	}
-
-	// The force from collisions is calculated seperately because it can't be scaled by delta time
-	// (since the collision needs to fully resolve during this frame)
-	Vector2 collisionResultantForce = calculateResultant(collisionForces);
-
-	velocity += collisionResultantForce * inverseMass; // Collision response not delta scaled
-	velocity += resultantFriction;
-
-	Vector2 deltaPosition = velocity * deltaTime;
-
-	//angularVelocity += resultantTorque * deltaTime;
-	//double torque = relativePoint.cross(force);
-
-	TreeNode::move(deltaPosition);
-
-	thisFrameForces.clear();
 }
 
-float PhysicsBody::getMass() const { return mass; }
-float PhysicsBody::getInverseMass() const { return inverseMass; }
-float PhysicsBody::getElasticity() const { return elasticity; }
-float PhysicsBody::getRoughness() const { return roughness; }
-Vector2 PhysicsBody::getVelocity() const { return velocity; }
-//double DynamicBody::getAngularVelocity() { return angularVelocity; }
+void PhysicsBody::specialCollisionResponse(Vector2 relativeVelocity, Vector2 normal, float impulseStrength, CollisionInfo& info) {} // This only exists to be potentially overridden
 
+void PhysicsBody::physicsUpdate(float deltaTime) {
+	groundedVectors.clear();
+	if (useGravity) { applyForce(gravityVector); }
+
+	Vector2 resultantForce = calculateResultant(thisFrameForces); thisFrameForces.clear();
+	acceleration = resultantForce; velocity += acceleration * deltaTime;
+
+	respondToCollisions(thisFrameCollisions); // Apply collision response and friction impulses
+	thisFrameCollisions.clear();
+
+	Vector2 impulseResultant = calculateResultant(thisFrameImpulses); thisFrameImpulses.clear();
+	velocity += impulseResultant;
+
+	Vector2 deltaPosition = velocity * deltaTime;
+	move(deltaPosition);
+}
+
+void PhysicsBody::onCollide(Collider* collider, CollisionInfo& collision) {
+	thisFrameCollisions.emplace(collider, collision);
+}
+
+
+//void PhysicsBody::applyForce(Vector2 force, Vector2 point) { thisFrameForces.push_back({ force,{ getInverseTransform().transformPoint(point) } }); }
+void PhysicsBody::applyForce(Vector2 force) { thisFrameForces.push_back(force); /*debug::drawLine(getPosition(), getPosition() + force);*/ }
+
+/*
+void PhysicsBody::applyImpulse(Vector2 impulse, std::vector<Vector2> points) {
+	std::vector<Vector2> localPoints; sf::Transform inverseTransform = getInverseTransform();
+	for (Vector2& point : points) { localPoints.push_back(inverseTransform.transformPoint(point)); }
+	thisFrameImpulses.push_back({ impulse, localPoints });
+}
+void PhysicsBody::applyImpulse(Vector2 impulse, Vector2 point) { thisFrameImpulses.push_back({ impulse,{ getInverseTransform().transformPoint(point)} }); } */
+void PhysicsBody::applyImpulse(Vector2 impulse) { thisFrameImpulses.push_back(impulse); }
+
+
+float	PhysicsBody::getMass() const		{ return mass; }
+float	PhysicsBody::getInverseMass() const	{ return inverseMass; }
+float	PhysicsBody::getElasticity() const	{ return elasticity; }
+
+Vector2 PhysicsBody::getAcceleration() const{ return acceleration; }
+Vector2 PhysicsBody::getVelocity() const	{ return velocity; }
+
+float PhysicsBody::getStaticFriction() const { return staticFrictionCoefficient; }
+float PhysicsBody::getKinematicFriction() const { return kinematicFrictionCoefficient; }
+void PhysicsBody::setElasticity(float newElasticity) { elasticity = newElasticity; }
+
+void PhysicsBody::setFriction(float staticFriction, float kinematicFriction) {
+	staticFrictionCoefficient = staticFriction;
+	kinematicFrictionCoefficient = kinematicFriction;
+}
 void PhysicsBody::setMass(float newMass) {
 	mass = newMass;
 	if (newMass >= INFINITY) { inverseMass = 0; }
 	else { inverseMass = 1 / newMass; }
 }
-//void DynamicBody::setAngularMass(double newAngularMass) { if (newAngularMass != 0) { angularMass = newAngularMass; } }

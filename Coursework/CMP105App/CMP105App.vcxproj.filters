@@ -82,6 +82,12 @@
     <Filter Include="Header Files\Objects\UI\Menus">
       <UniqueIdentifier>{9fd9a4a9-0f08-4a62-83af-5b88b397df8b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Objects\Character\State">
+      <UniqueIdentifier>{1df4b637-7f4d-4564-ae1f-d1f509cc136d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Objects\Character\State">
+      <UniqueIdentifier>{177ef3d4-659e-4ae0-9b77-aad3e1505ed7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Main.cpp">
@@ -153,9 +159,6 @@
     <ClCompile Include="PolygonContainer.cpp">
       <Filter>Source Files\Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Button.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="BitmapFont.cpp">
       <Filter>Source Files\Objects\Drawable</Filter>
     </ClCompile>
@@ -170,6 +173,18 @@
     </ClCompile>
     <ClCompile Include="OptionsMenu.cpp">
       <Filter>Source Files\Objects\UI\Menus</Filter>
+    </ClCompile>
+    <ClCompile Include="Button.cpp">
+      <Filter>Source Files\Objects\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Animation.cpp">
+      <Filter>Source Files\Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerStates.cpp">
+      <Filter>Source Files\Objects\Character\State</Filter>
+    </ClCompile>
+    <ClCompile Include="StateInterfaces.cpp">
+      <Filter>Source Files\Objects\Abstract</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -268,6 +283,15 @@
     </ClInclude>
     <ClInclude Include="OptionsMenu.h">
       <Filter>Header Files\Objects\UI\Menus</Filter>
+    </ClInclude>
+    <ClInclude Include="Animation.h">
+      <Filter>Header Files\Objects</Filter>
+    </ClInclude>
+    <ClInclude Include="StateInterfaces.h">
+      <Filter>Header Files\Objects\Abstract</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerStates.h">
+      <Filter>Header Files\Objects\Character\State</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

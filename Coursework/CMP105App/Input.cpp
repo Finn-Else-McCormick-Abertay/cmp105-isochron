@@ -13,11 +13,6 @@ Input::Input() {
 	bind(sf::Keyboard::Key::D, Action::RUN_RIGHT);
 	bind(sf::Keyboard::Key::S, Action::SLIDE);
 	bind(sf::Keyboard::Key::Space, Action::JUMP);
-
-	//bind(sf::Joystick::Axis::X, Action::RUN_LEFT);
-	//bind(sf::Keyboard::Key::D, Action::RUN_RIGHT);
-	//bind(sf::Keyboard::Key::S, Action::SLIDE);
-	//bind(0, Action::JUMP);
 }
 
 void Input::update(sf::RenderWindow* window)

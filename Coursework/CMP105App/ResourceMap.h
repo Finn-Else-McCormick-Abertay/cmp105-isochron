@@ -7,6 +7,9 @@
 const struct TextureIdentifier {
 	inline static const std::string testBox = "test_box";
 	inline static const std::string ui = "ui";
+	inline static const std::string tile = "title";
+
+	inline static const std::string playerSpritesheet = "player/player_spritesheet";
 };
 
 const struct SoundBufferIdentifier {
