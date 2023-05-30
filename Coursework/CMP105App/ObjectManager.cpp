@@ -54,8 +54,10 @@ void ObjectManager::physicsProcess(float deltaTime) { for (IPhysicsObject* objec
 void ObjectManager::render() {
 	window->clear(backgroundColour);
 	// Render scene
-	window->setView(*activeView);
-	for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
+	if (activeView != nullptr) {
+		window->setView(*activeView);
+		for (auto& map : renderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
+	}
 
 	// Render debug elements
 	for (auto it = debugRenderQueue.cbegin(), next_it = it; it != debugRenderQueue.cend(); it = next_it) {
@@ -63,9 +65,12 @@ void ObjectManager::render() {
 		sf::Drawable* drawable = it->first; window->draw(*drawable); debugRenderQueue[drawable]--;
 		if (debugRenderQueue[drawable] <= 0) { debugRenderQueue.erase(drawable); delete drawable; }
 	}
-	// Render UI on top
-	window->setView(*overlayView);
-	for (auto& map : overlayRenderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
+
+	if (overlayView != nullptr) {
+		// Render UI on top
+		window->setView(*overlayView);
+		for (auto& map : overlayRenderOrder) { for (IRenderedObject* object : map) { object->render(window); } }
+	}
 	window->display();
 }
 

@@ -166,6 +166,7 @@
     <ClCompile Include="Button.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="MenuWindow.cpp" />
+    <ClCompile Include="MusicContainer.cpp" />
     <ClCompile Include="NineRect.cpp" />
     <ClCompile Include="NineRectContainer.cpp" />
     <ClCompile Include="OptionsMenu.cpp" />
@@ -178,6 +179,7 @@
     <ClCompile Include="PlayerStates.cpp" />
     <ClCompile Include="PolygonContainer.cpp" />
     <ClCompile Include="StateInterfaces.cpp" />
+    <ClCompile Include="TitleMenu.cpp" />
     <ClCompile Include="TreeNode.cpp" />
     <ClCompile Include="Global.cpp" />
     <ClCompile Include="Input.cpp" />
@@ -201,6 +203,7 @@
     <ClInclude Include="Button.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="MenuWindow.h" />
+    <ClInclude Include="MusicContainer.h" />
     <ClInclude Include="NineRect.h" />
     <ClInclude Include="NineRectContainer.h" />
     <ClInclude Include="OptionsMenu.h" />
@@ -214,6 +217,7 @@
     <ClInclude Include="PolygonContainer.h" />
     <ClInclude Include="ResourceMap.h" />
     <ClInclude Include="StateInterfaces.h" />
+    <ClInclude Include="TitleMenu.h" />
     <ClInclude Include="TreeNode.h" />
     <ClInclude Include="Global.h" />
     <ClInclude Include="Input.h" />

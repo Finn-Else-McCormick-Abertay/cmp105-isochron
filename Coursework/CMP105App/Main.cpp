@@ -1,5 +1,6 @@
 #include "Global.h"
 #include "Level.h"
+#include "TitleMenu.h"
 
 int main() {
 
@@ -22,9 +23,10 @@ int main() {
 		sf::Clock clock;
 		float deltaTime;
 
-		// -- temp --
+		TitleMenu titleMenu;
+		global::state->setPauseFlag(PauseFlag::UPDATE);
+		PauseListener pauseListener;
 		Level level;
-		level.init();
 
 		// Game Loop
 		while (window.isOpen()) {

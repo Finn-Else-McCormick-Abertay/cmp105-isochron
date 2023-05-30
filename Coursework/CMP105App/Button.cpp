@@ -47,7 +47,7 @@ void Button::setPressed() { setTextureBounds(pressed,margins.left,margins.top,ma
 
 void Button::gainFocus() { isFocused = true; moveSound.play(); if (!isPressed) { setHover(); } }
 void Button::loseFocus() { isFocused = false; if (!isPressed && !isHoveredOver) { setUnpressed(); } }
-void Button::press() { callbackReciever->onButtonPressed(identifier); confirmSound.play(); }
+void Button::press() { confirmSound.play(); callbackReciever->onButtonPressed(identifier); }
 
 void Button::repinChildren() {
 	NineRectContainer::repinChildren();

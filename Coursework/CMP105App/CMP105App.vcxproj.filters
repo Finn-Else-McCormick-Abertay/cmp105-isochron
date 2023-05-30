@@ -186,6 +186,12 @@
     <ClCompile Include="StateInterfaces.cpp">
       <Filter>Source Files\Objects\Abstract</Filter>
     </ClCompile>
+    <ClCompile Include="TitleMenu.cpp">
+      <Filter>Source Files\Objects\UI\Menus</Filter>
+    </ClCompile>
+    <ClCompile Include="MusicContainer.cpp">
+      <Filter>Source Files\Objects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Level.h">
@@ -292,6 +298,12 @@
     </ClInclude>
     <ClInclude Include="PlayerStates.h">
       <Filter>Header Files\Objects\Character\State</Filter>
+    </ClInclude>
+    <ClInclude Include="TitleMenu.h">
+      <Filter>Header Files\Objects\UI\Menus</Filter>
+    </ClInclude>
+    <ClInclude Include="MusicContainer.h">
+      <Filter>Header Files\Objects</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

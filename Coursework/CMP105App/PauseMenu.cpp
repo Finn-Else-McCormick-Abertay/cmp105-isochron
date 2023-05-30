@@ -38,7 +38,7 @@ void PauseListener::close() { shouldClose = true; } // Queue deletion (this is n
 
 
 void PauseListener::handleAction(Action action, bool isHeld, float actionDelta) {
-	if (isHeld || global::state->testPauseFlag(PauseFlag::UI)) { return; }
+	if (isHeld || global::state->testPauseFlag(PauseFlag::UI) || !global::state->isInGame()) { return; }
 
 	if (!isOpen && action == Action::UI_ESCAPE) { open(); }
 	//if (isOpen && (action == Action::TABBED_OUT || action == Action::UI_ESCAPE)) { close(); }

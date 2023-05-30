@@ -7,7 +7,7 @@
 const struct TextureIdentifier {
 	inline static const std::string testBox = "test_box";
 	inline static const std::string ui = "ui";
-	inline static const std::string tile = "title";
+	inline static const std::string title = "title";
 
 	inline static const std::string playerSpritesheet = "player/player_spritesheet";
 };
@@ -15,6 +15,11 @@ const struct TextureIdentifier {
 const struct SoundBufferIdentifier {
 	inline static const std::string menuMove = "menu/move.wav";
 	inline static const std::string menuConfirm = "menu/confirm.wav";
+};
+
+const struct MusicIdentifier {
+	inline static const std::string titleMusic = "Assets/audio/music/Hypnothis.ogg";
+	inline static const std::string ingameMusic = "Assets/audio/music/In a Heartbeat.ogg";
 };
 
 

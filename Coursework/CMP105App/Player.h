@@ -40,7 +40,7 @@ private:
 	const float airControlAccel = 3 * METRE_IN_PIXELS; // Acceleration in ms^-2 applied when moving while not grounded
 	const float jumpStrength = 8 * METRE_IN_PIXELS; // Acceleration in ms^-2 applied when jumping
 
-	const float coyoteTime = 0.3, jumpPreBufferTime = 0.1;
+	const float coyoteTime = 0.15, jumpPreBufferTime = 0.1;
 	const float wallRunThreshold = 10 * METRE_IN_PIXELS;
 	const float fakeWallRunGravity = 1 * METRE_IN_PIXELS;
 

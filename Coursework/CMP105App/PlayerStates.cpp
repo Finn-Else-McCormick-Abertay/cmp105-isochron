@@ -40,7 +40,6 @@ void PlayerState::Running::onUpdate(float delta, Context& tempCtx) {
 
 	float horizontalSpeed = abs(ctx.currentVelocity.x);
 	float scaledSpeed = std::min(horizontalSpeed / METRE_IN_PIXELS / 6, 2.7f);
-	debug::print(scaledSpeed);
 
 	ctx.playerSprite->getAnimation()->setSpeed(scaledSpeed);
 }
