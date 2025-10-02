@@ -153,6 +153,7 @@ CollisionInfo CollisionShape::intersects(const CollisionShape& shape, const Vect
 
 	if (relativeVelocity.magnitude() != 0) { // If in motion, project shape by that motion and try again
 		// The given velocity is us relative to the other shape, so only we need to be projected
+		// This step might not actually be necesary
 		std::vector<Vector2> velocityAdjustedPoints = getPoints();	for (Vector2& point : velocityAdjustedPoints) { point += relativeVelocity; }
 		std::vector<Vector2> velocityAdjustedAxes = getAxes();		for (Vector2& axis : velocityAdjustedAxes) { axis += relativeVelocity; }
 
